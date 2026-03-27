@@ -1,0 +1,33 @@
+<%= form_with url: quiz_answer_path, method: :post, class: "w-full" do |f| %>
+  <%= f.hidden_field :question_id, value: question.id %>
+
+  <div data-controller="range" class="space-y-6">
+    <div class="flex justify-between text-sm text-gray-500 font-medium">
+      <% labels = question.options["labels"] || {} %>
+      <span><%= labels[question.options["min"].to_s] || question.options["min"] %></span>
+      <span><%= labels[question.options["max"].to_s] || question.options["max"] %></span>
+    </div>
+
+    <input type="range"
+           name="user_answer[value]"
+           min="<%= question.options["min"] || 1 %>"
+           max="<%= question.options["max"] || 5 %>"
+           value="<%= ((question.options["min"].to_i + question.options["max"].to_i) / 2.0).round %>"
+           data-range-target="input"
+           data-action="input->range#update"
+           class="w-full h-3 bg-gray-200 rounded-full appearance-none cursor-pointer accent-blue-600">
+
+    <div class="text-center">
+      <span data-range-target="display" class="text-4xl font-bold text-blue-600">
+        <%= ((question.options["min"].to_i + question.options["max"].to_i) / 2.0).round %>
+      </span>
+      <% mid_label = labels[((question.options["min"].to_i + question.options["max"].to_i) / 2.0).round.to_s] %>
+      <% if mid_label %>
+        <p data-range-target="label" class="text-sm text-gray-500 mt-1"><%= mid_label %></p>
+      <% end %>
+    </div>
+
+    <%= f.submit "Continue",
+      class: "w-full py-5 px-6 text-xl font-semibold rounded-xl bg-blue-600 text-white hover:bg-blue-700 cursor-pointer transition-all duration-200 mt-4" %>
+  </div>
+<% end %>

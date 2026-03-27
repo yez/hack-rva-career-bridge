@@ -1,0 +1,37 @@
+<% content_for(:bare_layout) { true } %>
+
+<div class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <%= image_tag "richmond-flag.svg", class: "w-full h-full object-cover opacity-[0.12]", alt: "" %>
+  </div>
+
+  <div class="relative z-10 text-center px-6 max-w-3xl mx-auto">
+    <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-gray-900 leading-tight tracking-tight">
+      Your career doesn't have to be a
+      <span class="text-blue-700">dead end</span>.
+    </h1>
+
+    <p class="mt-6 text-xl sm:text-2xl text-gray-600 leading-relaxed max-w-2xl mx-auto">
+      Richmond has opportunities waiting for you. Discover careers that match
+      who you are, what you want, and the life you deserve.
+    </p>
+
+    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <% if user_signed_in? %>
+        <%= link_to "Find Your Path", quiz_path,
+          class: "w-full sm:w-auto px-8 py-4 bg-blue-600 text-white text-lg font-semibold rounded-xl shadow-lg hover:bg-blue-700 hover:shadow-xl transition-all duration-200" %>
+        <%= link_to "View My Matches", matches_path,
+          class: "w-full sm:w-auto px-8 py-4 bg-white text-blue-600 text-lg font-semibold rounded-xl shadow border border-blue-200 hover:bg-blue-50 transition-all duration-200" %>
+      <% else %>
+        <%= link_to "Find Your Path", new_user_registration_path,
+          class: "w-full sm:w-auto px-8 py-4 bg-blue-600 text-white text-lg font-semibold rounded-xl shadow-lg hover:bg-blue-700 hover:shadow-xl transition-all duration-200" %>
+        <%= link_to "Sign In", new_user_session_path,
+          class: "w-full sm:w-auto px-8 py-4 bg-white text-gray-700 text-lg font-semibold rounded-xl shadow border border-gray-200 hover:bg-gray-50 transition-all duration-200" %>
+      <% end %>
+    </div>
+
+    <p class="mt-12 text-sm text-gray-400">
+      A community project for Richmond, VA
+    </p>
+  </div>
+</div>

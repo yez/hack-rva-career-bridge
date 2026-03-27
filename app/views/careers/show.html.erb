@@ -1,0 +1,172 @@
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <!-- Back link -->
+  <div class="mb-6">
+    <%= link_to matches_path, class: "text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1" do %>
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+      Back to Matches
+    <% end %>
+  </div>
+
+  <!-- Header -->
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8 mb-6">
+    <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-bold text-gray-900"><%= @career.name %></h1>
+        <p class="text-gray-600 mt-3 text-lg leading-relaxed"><%= @career.description %></p>
+      </div>
+      <% if @career.career_attributes["trending"] %>
+        <span class="bg-orange-100 text-orange-700 text-sm font-semibold px-3 py-1 rounded-full whitespace-nowrap">Trending</span>
+      <% end %>
+    </div>
+
+    <!-- Salary range -->
+    <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-gray-50 rounded-lg p-4 text-center">
+        <p class="text-sm text-gray-500">Entry Level</p>
+        <p class="text-xl font-bold text-gray-700"><%= number_to_currency(@career.career_attributes["entry_salary"], precision: 0) %></p>
+      </div>
+      <div class="bg-blue-50 rounded-lg p-4 text-center">
+        <p class="text-sm text-blue-600">Mid Career</p>
+        <p class="text-2xl font-bold text-blue-700"><%= number_to_currency(@career.career_attributes["mid_salary"], precision: 0) %></p>
+      </div>
+      <div class="bg-green-50 rounded-lg p-4 text-center">
+        <p class="text-sm text-green-600">Senior / Experienced</p>
+        <p class="text-xl font-bold text-green-700"><%= number_to_currency(@career.career_attributes["senior_salary"], precision: 0) %></p>
+      </div>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="mt-6 flex flex-wrap gap-3">
+      <% growth = @career.career_attributes["job_growth"] %>
+      <span class="text-sm font-semibold px-3 py-1 rounded-full
+        <%= growth == 'high' ? 'bg-green-100 text-green-700' : growth == 'medium' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-600' %>">
+        <%= growth&.capitalize %> Job Growth
+      </span>
+      <span class="text-sm font-medium px-3 py-1 rounded-full bg-gray-100 text-gray-700">
+        ~<%= number_with_delimiter(@career.career_attributes["jobs_added_per_year"]) %> new jobs/year
+      </span>
+      <span class="text-sm font-medium px-3 py-1 rounded-full bg-gray-100 text-gray-700">
+        <%= @career.career_attributes["schooling_requirements"] %>
+      </span>
+      <% if @career.career_attributes["apprenticeship_available"] %>
+        <span class="text-sm font-medium px-3 py-1 rounded-full bg-blue-100 text-blue-700">Apprenticeship Available</span>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Goal Alignment -->
+  <% if @user_answers.any? %>
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8 mb-6">
+      <h2 class="text-xl font-bold text-gray-900 mb-4">How This Career Fits You</h2>
+      <p class="text-sm text-gray-500 mb-6">Based on your quiz answers, here's how this career aligns with your goals.</p>
+
+      <div class="space-y-4">
+        <% attrs = @career.career_attributes %>
+        <% @user_answers.each do |ua| %>
+          <% next if ua.answer["value"].blank? %>
+          <% alignment = goal_alignment(ua, attrs) %>
+          <% next unless alignment %>
+          <div class="flex items-start gap-4 py-3 border-b border-gray-100 last:border-0">
+            <div class="flex-shrink-0 mt-1">
+              <% if alignment[:match] == :strong %>
+                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center">
+                  <svg class="w-5 h-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+              <% elsif alignment[:match] == :partial %>
+                <div class="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center">
+                  <svg class="w-5 h-5 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4" />
+                  </svg>
+                </div>
+              <% else %>
+                <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center">
+                  <svg class="w-5 h-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </div>
+              <% end %>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-gray-700"><%= alignment[:you_said] %></p>
+              <p class="text-sm text-gray-500"><%= alignment[:career_offers] %></p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Resources -->
+  <% if @resources.any? %>
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8 mb-6">
+      <h2 class="text-xl font-bold text-gray-900 mb-4">Resources to Get Started</h2>
+      <p class="text-sm text-gray-500 mb-6">Programs, funding, and support available in the Richmond area.</p>
+
+      <% resource_groups = @resources.group_by(&:resource_type) %>
+      <% resource_type_labels = {
+        "apprenticeship" => "Apprenticeships & On-the-Job Training",
+        "community_college" => "Community College Programs",
+        "remote_learning" => "Online & Remote Learning",
+        "tuition_assistance" => "Tuition Assistance & Grants",
+        "childcare_support" => "Childcare Support",
+        "scholarship" => "Scholarships"
+      } %>
+
+      <div class="space-y-6">
+        <% resource_groups.each do |type, resources| %>
+          <div>
+            <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-3">
+              <%= resource_type_labels[type] || type.humanize %>
+            </h3>
+            <div class="space-y-3">
+              <% resources.each do |resource| %>
+                <div class="border border-gray-100 rounded-lg p-4 hover:border-blue-200 transition-colors">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <h4 class="font-semibold text-gray-900"><%= resource.name %></h4>
+                      <p class="text-sm text-gray-500 mt-1"><%= resource.details["provider"] %></p>
+                      <p class="text-sm text-gray-600 mt-2"><%= resource.details["description"] %></p>
+                      <% if resource.details["cost"] %>
+                        <p class="text-sm font-medium text-green-600 mt-2"><%= resource.details["cost"] %></p>
+                      <% end %>
+                    </div>
+                    <% if resource.details["url"] %>
+                      <%= link_to resource.details["url"], target: "_blank", rel: "noopener", class: "flex-shrink-0 text-blue-600 hover:text-blue-800 ml-4" do %>
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                      <% end %>
+                    <% end %>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <!-- Actions -->
+  <div class="flex flex-col sm:flex-row gap-4 mt-6">
+    <% if @suggested_career %>
+      <% if @suggested_career.favorite? %>
+        <%= button_to suggested_career_path(@suggested_career), method: :patch, params: { favorite: "false" },
+          class: "px-6 py-3 bg-gray-100 text-gray-700 font-semibold rounded-xl hover:bg-gray-200 transition-all duration-200" do %>
+          Remove from Matches
+        <% end %>
+      <% else %>
+        <%= button_to suggested_career_path(@suggested_career), method: :patch, params: { favorite: "true" },
+          class: "px-6 py-3 bg-green-600 text-white font-semibold rounded-xl hover:bg-green-700 transition-all duration-200" do %>
+          Add to Matches
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= link_to "Back to Matches", matches_path,
+      class: "px-6 py-3 bg-white text-gray-700 font-semibold rounded-xl border border-gray-200 hover:bg-gray-50 transition-all duration-200 text-center" %>
+  </div>
+</div>

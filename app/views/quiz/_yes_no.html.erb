@@ -1,0 +1,11 @@
+<div class="flex flex-col gap-4">
+  <% %w[yes no].each do |value| %>
+    <%= form_with url: quiz_answer_path, method: :post, class: "w-full" do |f| %>
+      <%= f.hidden_field :question_id, value: question.id %>
+      <%= f.hidden_field "user_answer[value]", value: value %>
+      <%= f.submit value.capitalize,
+        class: "w-full py-5 px-6 text-xl sm:text-2xl font-semibold rounded-xl border-2 cursor-pointer transition-all duration-200
+               #{value == 'yes' ? 'bg-white border-green-300 text-green-700 hover:bg-green-50 hover:border-green-500' : 'bg-white border-red-300 text-red-700 hover:bg-red-50 hover:border-red-500'}" %>
+    <% end %>
+  <% end %>
+</div>

@@ -1,0 +1,98 @@
+<div class="min-h-screen flex flex-col items-center justify-center px-4 py-8">
+  <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2 text-center">Your Career Matches</h2>
+  <p class="text-gray-500 mb-8 text-center">Swipe right to keep, left to pass</p>
+
+  <% if @suggested_careers.any? %>
+    <div id="card-stack" class="relative w-full max-w-sm h-[480px]" data-controller="swipe">
+      <!-- Overlay for swipe feedback -->
+      <div data-swipe-target="overlay" class="absolute inset-0 rounded-2xl z-20 pointer-events-none opacity-0 transition-opacity duration-150"></div>
+
+      <!-- Flash icon -->
+      <div data-swipe-target="flashIcon" class="absolute inset-0 flex items-center justify-center z-30 pointer-events-none opacity-0">
+      </div>
+
+      <% @suggested_careers.each_with_index do |sc, index| %>
+        <div id="suggested_career_<%= sc.id %>"
+             class="absolute inset-0 bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden transition-transform duration-300"
+             style="z-index: <%= @suggested_careers.size - index %>; transform: scale(<%= 1 - (index * 0.03) %>) translateY(<%= index * 8 %>px);"
+             data-swipe-target="card"
+             data-suggested-career-id="<%= sc.id %>"
+             data-update-url="<%= suggested_career_path(sc) %>">
+
+          <div class="p-6 h-full flex flex-col">
+            <div class="flex-1">
+              <div class="flex items-start justify-between mb-4">
+                <h3 class="text-2xl font-bold text-gray-900"><%= sc.career.name %></h3>
+                <% if sc.career.career_attributes["trending"] %>
+                  <span class="bg-orange-100 text-orange-700 text-xs font-semibold px-2 py-1 rounded-full">Trending</span>
+                <% end %>
+              </div>
+
+              <p class="text-gray-600 leading-relaxed mb-6"><%= sc.career.description %></p>
+
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-gray-500">Earning Potential</span>
+                  <span class="text-lg font-bold text-green-600">
+                    <%= number_to_currency(sc.career.career_attributes["earning_potential"], precision: 0) %>/yr
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-gray-500">Job Growth</span>
+                  <% growth = sc.career.career_attributes["job_growth"] %>
+                  <span class="text-sm font-semibold px-2 py-1 rounded-full
+                    <%= growth == 'high' ? 'bg-green-100 text-green-700' : growth == 'medium' ? 'bg-yellow-100 text-yellow-700' : 'bg-gray-100 text-gray-600' %>">
+                    <%= growth&.capitalize %>
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-gray-500">Training</span>
+                  <span class="text-sm text-gray-700 font-medium"><%= sc.career.career_attributes["schooling_requirements"] %></span>
+                </div>
+
+                <% if sc.career.career_attributes["apprenticeship_available"] %>
+                  <div class="flex items-center gap-2">
+                    <svg class="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    <span class="text-sm text-blue-600 font-medium">Apprenticeship Available</span>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Action buttons -->
+      <div class="absolute -bottom-20 left-0 right-0 flex justify-center gap-8">
+        <button data-action="click->swipe#reject"
+                class="w-16 h-16 rounded-full bg-white shadow-lg border-2 border-red-200 flex items-center justify-center hover:bg-red-50 hover:border-red-400 transition-all duration-200">
+          <svg class="w-8 h-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <button data-action="click->swipe#accept"
+                class="w-16 h-16 rounded-full bg-white shadow-lg border-2 border-green-200 flex items-center justify-center hover:bg-green-50 hover:border-green-400 transition-all duration-200">
+          <svg class="w-8 h-8 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-28 text-center">
+      <p class="text-sm text-gray-400"><%= @suggested_careers.size %> careers to review</p>
+    </div>
+  <% else %>
+    <div class="text-center py-16">
+      <div class="text-6xl mb-4">&#127881;</div>
+      <h3 class="text-2xl font-bold text-gray-900 mb-2">You've reviewed all careers!</h3>
+      <p class="text-gray-500 mb-8">Check out your matches to explore career details.</p>
+      <%= link_to "View My Matches", matches_path,
+        class: "px-8 py-4 bg-blue-600 text-white text-lg font-semibold rounded-xl shadow-lg hover:bg-blue-700 transition-all duration-200" %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,41 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: river_city_hackers_demo_development
+
+test:
+  <<: *default
+  database: river_city_hackers_demo_test
+
+production:
+  primary:
+    <<: *default
+    database: river_city_hackers_demo_production
+    username: <%= ENV["DATABASE_USERNAME"] %>
+    password: <%= ENV["DATABASE_PASSWORD"] %>
+    host: <%= ENV.fetch("DATABASE_HOST", "localhost") %>
+  cache:
+    <<: *default
+    database: river_city_hackers_demo_production_cache
+    username: <%= ENV["DATABASE_USERNAME"] %>
+    password: <%= ENV["DATABASE_PASSWORD"] %>
+    host: <%= ENV.fetch("DATABASE_HOST", "localhost") %>
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *default
+    database: river_city_hackers_demo_production_queue
+    username: <%= ENV["DATABASE_USERNAME"] %>
+    password: <%= ENV["DATABASE_PASSWORD"] %>
+    host: <%= ENV.fetch("DATABASE_HOST", "localhost") %>
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *default
+    database: river_city_hackers_demo_production_cable
+    username: <%= ENV["DATABASE_USERNAME"] %>
+    password: <%= ENV["DATABASE_PASSWORD"] %>
+    host: <%= ENV.fetch("DATABASE_HOST", "localhost") %>
+    migrations_paths: db/cable_migrate

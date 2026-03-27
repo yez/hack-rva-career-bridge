@@ -1,0 +1,29 @@
+<div class="min-h-screen flex flex-col">
+  <!-- Progress Bar -->
+  <div class="w-full bg-gray-200 h-2">
+    <div class="bg-blue-600 h-2 transition-all duration-500 ease-out" style="width: <%= (@current_position.to_f / @total_questions * 100).round %>%"></div>
+  </div>
+
+  <div class="flex-1 flex flex-col items-center justify-center px-6 py-12 max-w-2xl mx-auto w-full">
+    <p class="text-sm text-gray-400 mb-4 font-medium">
+      Question <%= @current_position %> of <%= @total_questions %>
+    </p>
+
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center text-gray-900 leading-tight mb-12">
+      <%= @question.body %>
+    </h1>
+
+    <div class="w-full max-w-lg">
+      <%= render partial: "quiz/#{@question.question_type}", locals: { question: @question } %>
+    </div>
+
+    <!-- Skip Button -->
+    <div class="mt-8">
+      <%= form_with url: quiz_skip_path, method: :post, class: "inline" do |f| %>
+        <%= f.hidden_field :question_id, value: @question.id %>
+        <%= f.submit "Skip this question",
+          class: "text-gray-400 hover:text-gray-600 text-sm font-medium underline underline-offset-4 cursor-pointer transition-colors" %>
+      <% end %>
+    </div>
+  </div>
+</div>
