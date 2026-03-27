@@ -33,6 +33,8 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+.DS_Store
+*/**/.DS_Store
 
 /app/assets/builds/*
 !/app/assets/builds/.keep
