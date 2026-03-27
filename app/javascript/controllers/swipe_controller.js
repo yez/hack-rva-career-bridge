@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["card", "overlay", "flashIcon"]
+  static targets = ["card", "overlay", "flashIcon", "acceptButton", "rejectButton"]
 
   connect() {
     this.startX = 0
@@ -61,15 +61,33 @@ export default class extends Controller {
     const rotation = this.currentX * 0.08
     this.topCard.style.transform = `translateX(${this.currentX}px) rotate(${rotation}deg)`
 
-    // Update overlay color
+    // Update background overlay using theme variables
     const progress = Math.min(Math.abs(this.currentX) / this.threshold, 1)
+    const styles = getComputedStyle(document.body)
+    const acceptRgb = styles.getPropertyValue("--color-accept-rgb").trim()
+    const rejectRgb = styles.getPropertyValue("--color-reject-rgb").trim()
+
     if (this.hasOverlayTarget) {
-      if (this.currentX > 0) {
-        this.overlayTarget.style.background = `rgba(34, 197, 94, ${progress * 0.3})`
-      } else if (this.currentX < 0) {
-        this.overlayTarget.style.background = `rgba(239, 68, 68, ${progress * 0.3})`
+      if (this.currentX > 0 && acceptRgb) {
+        this.overlayTarget.style.background = `rgba(${acceptRgb}, ${progress * 0.12})`
+      } else if (this.currentX < 0 && rejectRgb) {
+        this.overlayTarget.style.background = `rgba(${rejectRgb}, ${progress * 0.12})`
       }
       this.overlayTarget.style.opacity = progress > 0.1 ? "1" : "0"
+    }
+
+    if (this.hasAcceptButtonTarget && acceptRgb) {
+      this.acceptButtonTarget.style.backgroundColor =
+        this.currentX > 0 ? `rgba(${acceptRgb}, ${progress * 0.12})` : ""
+      this.acceptButtonTarget.style.borderColor =
+        this.currentX > 0 ? `rgba(${acceptRgb}, ${Math.min(progress * 0.6, 0.6)})` : ""
+    }
+
+    if (this.hasRejectButtonTarget && rejectRgb) {
+      this.rejectButtonTarget.style.backgroundColor =
+        this.currentX < 0 ? `rgba(${rejectRgb}, ${progress * 0.12})` : ""
+      this.rejectButtonTarget.style.borderColor =
+        this.currentX < 0 ? `rgba(${rejectRgb}, ${Math.min(progress * 0.6, 0.6)})` : ""
     }
   }
 
@@ -113,6 +131,7 @@ export default class extends Controller {
     if (this.hasOverlayTarget) {
       this.overlayTarget.style.opacity = "0"
     }
+    this.resetActionButtons()
 
     const favorite = direction === "right" ? "true" : "false"
     const url = card.dataset.updateUrl
@@ -162,6 +181,7 @@ export default class extends Controller {
     if (this.hasOverlayTarget) {
       this.overlayTarget.style.opacity = "0"
     }
+    this.resetActionButtons()
   }
 
   restack() {
@@ -171,5 +191,16 @@ export default class extends Controller {
       card.style.transform = `scale(${1 - index * 0.03}) translateY(${index * 8}px)`
       card.style.opacity = "1"
     })
+  }
+
+  resetActionButtons() {
+    if (this.hasAcceptButtonTarget) {
+      this.acceptButtonTarget.style.backgroundColor = ""
+      this.acceptButtonTarget.style.borderColor = ""
+    }
+    if (this.hasRejectButtonTarget) {
+      this.rejectButtonTarget.style.backgroundColor = ""
+      this.rejectButtonTarget.style.borderColor = ""
+    }
   }
 }

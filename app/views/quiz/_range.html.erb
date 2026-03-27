@@ -1,33 +1,37 @@
 <%= form_with url: quiz_answer_path, method: :post, class: "w-full" do |f| %>
   <%= f.hidden_field :question_id, value: question.id %>
 
-  <div data-controller="range" class="space-y-6">
+  <% labels = question.options["labels"] || {} %>
+  <% min_value = question.options["min"] || 1 %>
+  <% max_value = question.options["max"] || 5 %>
+  <% current_value = ((min_value.to_i + max_value.to_i) / 2.0).round %>
+  <% current_label = labels[current_value.to_s] || current_value %>
+
+  <div data-controller="range"
+       data-range-labels-value="<%= labels.to_json %>"
+       class="space-y-6">
     <div class="flex justify-between text-sm text-gray-500 font-medium">
-      <% labels = question.options["labels"] || {} %>
-      <span><%= labels[question.options["min"].to_s] || question.options["min"] %></span>
-      <span><%= labels[question.options["max"].to_s] || question.options["max"] %></span>
+      <span><%= labels[min_value.to_s] || min_value %></span>
+      <span><%= labels[max_value.to_s] || max_value %></span>
     </div>
 
     <input type="range"
            name="user_answer[value]"
-           min="<%= question.options["min"] || 1 %>"
-           max="<%= question.options["max"] || 5 %>"
-           value="<%= ((question.options["min"].to_i + question.options["max"].to_i) / 2.0).round %>"
+           min="<%= min_value %>"
+           max="<%= max_value %>"
+           value="<%= current_value %>"
            data-range-target="input"
            data-action="input->range#update"
            class="w-full h-3 bg-gray-200 rounded-full appearance-none cursor-pointer accent-blue-600">
 
     <div class="text-center">
       <span data-range-target="display" class="text-4xl font-bold text-blue-600">
-        <%= ((question.options["min"].to_i + question.options["max"].to_i) / 2.0).round %>
+        <%= current_value %>
       </span>
-      <% mid_label = labels[((question.options["min"].to_i + question.options["max"].to_i) / 2.0).round.to_s] %>
-      <% if mid_label %>
-        <p data-range-target="label" class="text-sm text-gray-500 mt-1"><%= mid_label %></p>
-      <% end %>
+      <p data-range-target="label" class="text-sm text-gray-500 mt-1"><%= current_label %></p>
     </div>
 
     <%= f.submit "Continue",
-      class: "w-full py-5 px-6 text-xl font-semibold rounded-xl bg-blue-600 text-white hover:bg-blue-700 cursor-pointer transition-all duration-200 mt-4" %>
+      class: "w-full md:w-auto md:min-w-52 md:px-12 py-4 px-5 text-lg md:text-base font-semibold rounded-xl bg-blue-600 text-white hover:bg-blue-700 cursor-pointer transition-all duration-200 mt-4 md:mx-auto block" %>
   </div>
 <% end %>

@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  draw :madmin
   devise_for :users
 
   root "pages#landing"
@@ -6,6 +7,9 @@ Rails.application.routes.draw do
   get "quiz", to: "quiz#show"
   post "quiz/answer", to: "quiz#answer"
   post "quiz/skip", to: "quiz#skip"
+
+  get "profile", to: "profiles#show"
+  patch "profile", to: "profiles#update"
 
   resources :suggested_careers, only: [ :index, :update ]
   resources :matches, only: [ :index ]

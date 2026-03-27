@@ -15,7 +15,17 @@ questions_data = [
   {
     body: "How comfortable are you with learning new technology?",
     question_type: "range",
-    options: { min: 1, max: 5, labels: { "1" => "Not at all", "3" => "Somewhat", "5" => "Very comfortable" } },
+    options: {
+      min: 1,
+      max: 5,
+      labels: {
+        "1" => "Not at all",
+        "2" => "A little",
+        "3" => "Somewhat",
+        "4" => "Mostly",
+        "5" => "Very comfortable"
+      }
+    },
     position: 3
   },
   {
@@ -57,15 +67,25 @@ questions_data = [
   {
     body: "How important is it that your career has room for advancement?",
     question_type: "range",
-    options: { min: 1, max: 5, labels: { "1" => "Not important", "3" => "Nice to have", "5" => "Essential" } },
+    options: {
+      min: 1,
+      max: 5,
+      labels: {
+        "1" => "Not important",
+        "2" => "Slightly important",
+        "3" => "Nice to have",
+        "4" => "Very important",
+        "5" => "Essential"
+      }
+    },
     position: 10
   }
 ]
 
 questions_data.each do |q|
-  Question.find_or_create_by!(body: q[:body]) do |question|
-    question.assign_attributes(q)
-  end
+  question = Question.find_or_initialize_by(body: q[:body])
+  question.assign_attributes(q)
+  question.save!
 end
 
 puts "Created #{Question.count} questions"

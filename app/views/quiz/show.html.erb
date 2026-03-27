@@ -4,16 +4,20 @@
     <div class="bg-blue-600 h-2 transition-all duration-500 ease-out" style="width: <%= (@current_position.to_f / @total_questions * 100).round %>%"></div>
   </div>
 
-  <div class="flex-1 flex flex-col items-center justify-center px-6 py-12 max-w-2xl mx-auto w-full">
+  <div class="flex-1 flex flex-col items-center justify-start px-6 pt-6 pb-10 md:pt-6 md:pb-10 max-w-7xl mx-auto w-full">
+    <div class="w-full hidden md:flex justify-start mb-6">
+      <%= link_to "< Back".html_safe, "javascript:history.back()",
+        class: "text-sm font-medium text-gray-500 hover:text-gray-700 underline underline-offset-4" %>
+    </div>
     <p class="text-sm text-gray-400 mb-4 font-medium">
       Question <%= @current_position %> of <%= @total_questions %>
     </p>
 
-    <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center text-gray-900 leading-tight mb-12">
+    <h3 class="text-3xl sm:text-3xl md:text-3xl font-bold text-center text-gray-900 leading-tight mb-8 md:mb-10">
       <%= @question.body %>
-    </h1>
+    </h3>
 
-    <div class="w-full max-w-lg">
+    <div class="w-full max-w-5xl">
       <%= render partial: "quiz/#{@question.question_type}", locals: { question: @question } %>
     </div>
 

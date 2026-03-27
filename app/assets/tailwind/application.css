@@ -1,6 +1,44 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --color-accept-rgb: 34, 197, 94;
+    --color-reject-rgb: 239, 68, 68;
+    --color-accept-bg: #dcfce7;
+    --color-accept-text: #15803d;
+    --color-accept-border: #86efac;
+    --color-reject-bg: #fee2e2;
+    --color-reject-text: #b91c1c;
+    --color-reject-border: #fecaca;
+  }
+
+  body[data-color-blind="true"] {
+    --color-accept-rgb: 14, 116, 144;
+    --color-reject-rgb: 234, 88, 12;
+    --color-accept-bg: #e0f2fe;
+    --color-accept-text: #0e7490;
+    --color-accept-border: #7dd3fc;
+    --color-reject-bg: #ffedd5;
+    --color-reject-text: #c2410c;
+    --color-reject-border: #fdba74;
+  }
+}
+
+@layer components {
+  .intent-accept {
+    background-color: var(--color-accept-bg);
+    color: var(--color-accept-text);
+    border-color: var(--color-accept-border);
+  }
+
+  .intent-reject {
+    background-color: var(--color-reject-bg);
+    color: var(--color-reject-text);
+    border-color: var(--color-reject-border);
+  }
+}
+
+@layer base {
   /* Smooth range input styling */
   input[type="range"] {
     -webkit-appearance: none;

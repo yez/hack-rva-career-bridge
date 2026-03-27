@@ -1,11 +1,14 @@
-<div class="min-h-screen flex flex-col items-center justify-center px-4 py-8">
+<div class="min-h-screen flex flex-col items-center justify-center px-4 py-8 relative">
   <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2 text-center">Your Career Matches</h2>
   <p class="text-gray-500 mb-8 text-center">Swipe right to keep, left to pass</p>
 
   <% if @suggested_careers.any? %>
-    <div id="card-stack" class="relative w-full max-w-sm h-[480px]" data-controller="swipe">
-      <!-- Overlay for swipe feedback -->
-      <div data-swipe-target="overlay" class="absolute inset-0 rounded-2xl z-20 pointer-events-none opacity-0 transition-opacity duration-150"></div>
+    <div data-controller="swipe" class="relative w-full flex flex-col items-center">
+      <!-- Background overlay for swipe feedback -->
+      <div data-swipe-target="overlay"
+           class="fixed inset-0 z-0 pointer-events-none opacity-0 transition-opacity duration-150"></div>
+
+      <div id="card-stack" class="relative w-full max-w-sm h-[480px] z-10">
 
       <!-- Flash icon -->
       <div data-swipe-target="flashIcon" class="absolute inset-0 flex items-center justify-center z-30 pointer-events-none opacity-0">
@@ -69,14 +72,18 @@
       <!-- Action buttons -->
       <div class="absolute -bottom-20 left-0 right-0 flex justify-center gap-8">
         <button data-action="click->swipe#reject"
-                class="w-16 h-16 rounded-full bg-white shadow-lg border-2 border-red-200 flex items-center justify-center hover:bg-red-50 hover:border-red-400 transition-all duration-200">
-          <svg class="w-8 h-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                aria-label="Reject"
+                data-swipe-target="rejectButton"
+                class="w-16 h-16 rounded-full bg-white shadow-lg border-2 intent-reject flex items-center justify-center hover:bg-white/80 transition-all duration-200">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
         <button data-action="click->swipe#accept"
-                class="w-16 h-16 rounded-full bg-white shadow-lg border-2 border-green-200 flex items-center justify-center hover:bg-green-50 hover:border-green-400 transition-all duration-200">
-          <svg class="w-8 h-8 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                aria-label="Accept"
+                data-swipe-target="acceptButton"
+                class="w-16 h-16 rounded-full bg-white shadow-lg border-2 intent-accept flex items-center justify-center hover:bg-white/80 transition-all duration-200">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </button>
