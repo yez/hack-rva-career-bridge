@@ -58,8 +58,8 @@ questions_data = [
     question_type: "multiselect",
     options: {
       choices: [
-        "Accessibility", "Education", "Finances", "Health", "Language",
-        "Reputation", "Time", "Transportation", "Personal Safety Concerns"
+        "Accessibility", "Background", "Education", "Health", "Language", "Safety Concerns",
+         "Time & Money", "Transportation",
       ]
     },
     position: 6

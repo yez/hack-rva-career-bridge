@@ -3,6 +3,7 @@ module ApplicationHelper
     question = user_answer.question
     value = user_answer.answer["value"]
     return nil if value.blank?
+    value = value.join(", ") if value.is_a?(Array)
 
     case question.position
     when 1 # Hands-on work
