@@ -7,6 +7,7 @@ class ClaimsController < ApplicationController
 
   def update
     if current_user.update(claim_params.merge(guest: false))
+      bypass_sign_in(current_user)
       redirect_to matches_path, notice: "Progress saved. Your account is ready whenever you are."
     else
       flash.now[:alert] = "We couldn't save your progress yet. Please fix the errors below."
