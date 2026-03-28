@@ -23,6 +23,8 @@ gem "devise"
 # Admin interface [https://github.com/excid3/madmin]
 gem "madmin"
 
+
+gem 'ruby_llm'
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 

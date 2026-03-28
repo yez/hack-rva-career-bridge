@@ -18,4 +18,10 @@ class ApplicationController < ActionController::Base
   def after_sign_up_path_for(resource)
     quiz_path
   end
+  private
+
+  def available_chat_models
+    RubyLLM.models.chat_models.all
+           .sort_by { |model| [ model.provider.to_s, model.name.to_s ] }
+  end
 end
