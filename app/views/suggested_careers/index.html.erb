@@ -1,6 +1,6 @@
 <div class="min-h-screen flex flex-col items-center justify-center px-4 py-8 relative">
   <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2 text-center">Careers That Fit</h2>
-  <p class="text-gray-500 mb-8 text-center">Swipe right on paths worth exploring, and left to pass</p>
+  <p class="text-gray-500 mb-8 text-center">Swipe right for yes, and left for no.</p>
 
   <% if @suggested_careers.any? %>
     <div data-controller="swipe" class="relative w-full flex flex-col items-center">
@@ -35,7 +35,7 @@
 
               <div class="space-y-3">
                 <div class="flex items-center justify-between">
-                  <span class="text-sm text-gray-500">Earning Potential</span>
+                  <span class="text-sm text-gray-500">Average Starting Salary</span>
                   <span class="text-lg font-bold text-green-600">
                     <%= number_to_currency(sc.career.career_attributes["earning_potential"], precision: 0) %>/yr
                   </span>
@@ -70,7 +70,7 @@
       <% end %>
 
       <!-- Action buttons -->
-      <div class="absolute -bottom-20 left-0 right-0 flex justify-center gap-8">
+      <div data-swipe-target="actionButtons" class="absolute -bottom-20 left-0 right-0 flex justify-center gap-8">
         <button data-action="click->swipe#reject"
                 aria-label="Reject"
                 data-swipe-target="rejectButton"
@@ -87,6 +87,22 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </button>
+      </div>
+
+      <!-- Interstitial prompt -->
+      <div data-swipe-target="interstitial"
+           class="hidden absolute inset-0 bg-white rounded-2xl shadow-lg border border-gray-200 z-40 flex flex-col items-center justify-center p-8 text-center">
+        <div class="text-5xl mb-4">&#128640;</div>
+        <h3 class="text-2xl font-bold text-gray-900 mb-2">Nice work!</h3>
+        <p class="text-gray-500 mb-8">Ready to see what matched, or want to keep exploring?</p>
+        <div class="flex flex-col gap-4 w-full max-w-xs">
+          <%= link_to "See Career Matches", matches_path,
+            class: "w-full py-4 bg-blue-600 text-white text-lg font-semibold rounded-xl shadow-lg hover:bg-blue-700 transition-all duration-200 text-center" %>
+          <button data-action="click->swipe#hideInterstitial"
+                  class="w-full py-4 bg-white text-gray-700 text-lg font-semibold rounded-xl border-2 border-gray-300 hover:border-gray-400 hover:bg-gray-50 transition-all duration-200">
+            Keep Deciding
+          </button>
+        </div>
       </div>
     </div>
 

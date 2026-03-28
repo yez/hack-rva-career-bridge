@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["card", "overlay", "flashIcon", "acceptButton", "rejectButton"]
+  static targets = ["card", "overlay", "flashIcon", "acceptButton", "rejectButton", "interstitial", "actionButtons"]
 
   connect() {
     this.startX = 0
@@ -10,6 +10,7 @@ export default class extends Controller {
     this.threshold = 100
     this.isAnimating = false
     this.animationTimeouts = []
+    this.swipeCount = 0
     this.bindTopCard()
     this.playOnboarding()
   }
@@ -134,13 +135,38 @@ export default class extends Controller {
     // Remove card and rebind after fly-off animation completes (0.5s transition)
     setTimeout(() => {
       card.remove()
+      this.swipeCount++
+
       if (this.cardTargets.length === 0) {
         window.location.href = "/matches"
         return
       }
+
       this.restack()
-      this.bindTopCard()
+
+      if (this.swipeCount % 7 === 0) {
+        this.showInterstitial()
+      } else {
+        this.bindTopCard()
+      }
     }, 500)
+  }
+
+  showInterstitial() {
+    if (!this.hasInterstitialTarget) return
+    this.interstitialTarget.classList.remove("hidden")
+    if (this.hasActionButtonsTarget) {
+      this.actionButtonsTarget.classList.add("hidden")
+    }
+  }
+
+  hideInterstitial() {
+    if (!this.hasInterstitialTarget) return
+    this.interstitialTarget.classList.add("hidden")
+    if (this.hasActionButtonsTarget) {
+      this.actionButtonsTarget.classList.remove("hidden")
+    }
+    this.bindTopCard()
   }
 
   flashResult(isAccept) {
