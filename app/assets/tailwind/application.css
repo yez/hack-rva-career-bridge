@@ -1,4 +1,23 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@300;400;500;600;700;800;900&display=swap");
 @import "tailwindcss";
+
+@layer theme {
+  :root {
+    --font-sans: "Lato", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --default-font-family: var(--font-sans);
+
+    --color-red-600: #993233;
+    --color-red-700: #993233;
+    --color-red-800: #993233;
+    --color-red-900: #993233;
+
+    --color-blue-600: #15457b;
+    --color-blue-700: #143058;
+    --color-blue-800: #143058;
+    --color-blue-900: #143058;
+  }
+}
 
 @layer base {
   :root {
@@ -55,18 +74,18 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: #2563eb;
+    background: var(--color-blue-600);
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--color-blue-600) 30%, transparent);
   }
 
   input[type="range"]::-moz-range-thumb {
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: #2563eb;
+    background: var(--color-blue-600);
     cursor: pointer;
     border: none;
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--color-blue-600) 30%, transparent);
   }
 }

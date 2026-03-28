@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html class="h-full">
   <head>
-    <title><%= content_for(:title) || "River City Hackers" %></title>
+    <title><%= content_for(:title) || "Career Bridge" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="River City Hackers">
+    <meta name="application-name" content="Career Bridge">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -27,19 +27,19 @@
           <div class="flex justify-between h-16">
             <div class="flex items-center">
               <%= link_to root_path, class: "flex items-center space-x-2 text-xl font-bold text-blue-700 hover:text-blue-800" do %>
-                <span>River City Hackers</span>
+                <span>Career Bridge</span>
               <% end %>
             </div>
 
             <div class="hidden sm:flex sm:items-center sm:space-x-6">
               <% if user_signed_in? %>
-                <%= link_to "Quiz", quiz_path, class: "text-gray-600 hover:text-gray-900 font-medium" %>
-                <%= link_to "My Matches", matches_path, class: "text-gray-600 hover:text-gray-900 font-medium" %>
+                <%= link_to "Find Your Path", quiz_path, class: "text-gray-600 hover:text-gray-900 font-medium" %>
+                <%= link_to "My Career Matches", matches_path, class: "text-gray-600 hover:text-gray-900 font-medium" %>
                 <%= link_to "Profile", profile_path, class: "text-gray-600 hover:text-gray-900 font-medium" %>
                 <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "text-gray-500 hover:text-gray-700 font-medium" %>
               <% else %>
                 <%= link_to "Sign In", new_user_session_path, class: "text-gray-600 hover:text-gray-900 font-medium" %>
-                <%= link_to "Sign Up", new_user_registration_path, class: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium" %>
+                <%= link_to "Create Free Account", new_user_registration_path, class: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium" %>
               <% end %>
             </div>
 
