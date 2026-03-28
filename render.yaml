@@ -2,6 +2,7 @@ services:
   - type: web
     name: river-city-hackers
     runtime: ruby
+    region: virginia # the region must be consistent across all services for the internal keys to be read
     plan: free
     buildCommand: './bin/render-build.sh'
     startCommand: 'bin/rails server'
@@ -17,4 +18,5 @@ services:
 
 databases:
   - name: river-city-hackers-db
+    region: virginia # the region must be consistent across all services for the internal keys to be read
     plan: free
