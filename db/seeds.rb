@@ -1,91 +1,61 @@
 # Questions
+Question.destroy_all
+
 questions_data = [
   {
-    body: "Do you enjoy working with your hands?",
-    question_type: "yes_no",
-    options: {},
+    body: "Where do you like to work?",
+    question_type: "multiple_choice",
+    options: { choices: ["Always Indoors", "Mostly Indoors", "Indoors & Outdoors", "Mostly Outdoors", "Always Outdoors"] },
     position: 1
   },
   {
-    body: "Which work environment appeals to you most?",
+    body: "Where are you willing and able to travel?",
     question_type: "multiple_choice",
-    options: { choices: ["Office", "Outdoors", "Workshop / Lab", "Remote / Home", "Mixed"] },
+    options: { choices: ["My Neighborhood", "My Community", "Anywhere in RVA", "Across Virginia", "Across the U.S."] },
     position: 2
   },
   {
-    body: "How comfortable are you with learning new technology?",
-    question_type: "range",
-    options: {
-      min: 1,
-      max: 5,
-      labels: {
-        "1" => "Not at all",
-        "2" => "A little",
-        "3" => "Somewhat",
-        "4" => "Mostly",
-        "5" => "Very comfortable"
-      }
-    },
+    body: "How do you like to work?",
+    question_type: "multiple_choice",
+    options: { choices: ["All by myself", "Mostly alone", "Both", "Mostly with others", "Always in a group"] },
     position: 3
   },
   {
-    body: "Do you prefer working alone or with a team?",
+    body: "How much money would make your life comfortable?",
     question_type: "multiple_choice",
-    options: { choices: ["Alone", "Small team (2-5)", "Large team", "Mix of both"] },
+    options: {
+      choices: [
+        "$19/hr $40,000/year",
+        "$24/hr $50,000/year",
+        "$29/hr $60,000/year",
+        "$34/hr $70,000/year",
+        "$38/hr $80,000/year"
+      ],
+      other: { type: "range", min: 80000, max: 200000, step: 10000, label: "Other" }
+    },
     position: 4
   },
   {
-    body: "What is the minimum annual salary you need to support yourself and/or your family?",
-    question_type: "multiple_choice",
-    options: { choices: ["$30,000 - $40,000", "$40,000 - $55,000", "$55,000 - $75,000", "$75,000+"] },
+    body: "What do you want most in a new career?",
+    question_type: "multiselect",
+    options: {
+      choices: [
+        "Stability", "Good Pay", "Opportunity", "Challenge", "Overtime", "Set Schedule",
+        "Comfort", "Travel", "Union", "Day Shift", "Help People", "Doing Good"
+      ]
+    },
     position: 5
   },
   {
-    body: "How many years of training or education are you willing to commit?",
-    question_type: "multiple_choice",
-    options: { choices: ["None - I want to start now", "Up to 6 months", "6 months to 1 year", "1 to 2 years", "2+ years"] },
-    position: 6
-  },
-  {
-    body: "Do you have reliable transportation?",
-    question_type: "yes_no",
-    options: {},
-    position: 7
-  },
-  {
-    body: "What matters most to you in a career?",
-    question_type: "multiple_choice",
-    options: { choices: ["Job stability", "High earning potential", "Helping others", "Creative expression", "Work-life balance"] },
-    position: 8
-  },
-  {
-    body: "Describe any skills or experience you already have that you're proud of.",
+    body: "What has stopped you from getting a career in Skilled Trades?",
     question_type: "free_text",
     options: {},
-    position: 9
-  },
-  {
-    body: "How important is it that your career has room for advancement?",
-    question_type: "range",
-    options: {
-      min: 1,
-      max: 5,
-      labels: {
-        "1" => "Not important",
-        "2" => "Slightly important",
-        "3" => "Nice to have",
-        "4" => "Very important",
-        "5" => "Essential"
-      }
-    },
-    position: 10
+    position: 6
   }
 ]
 
 questions_data.each do |q|
-  question = Question.find_or_initialize_by(body: q[:body])
-  question.assign_attributes(q)
-  question.save!
+  Question.create!(q)
 end
 
 puts "Created #{Question.count} questions"

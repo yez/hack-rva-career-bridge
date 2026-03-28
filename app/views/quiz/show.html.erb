@@ -21,13 +21,28 @@
       <%= render partial: "quiz/#{@question.question_type}", locals: { question: @question } %>
     </div>
 
-    <!-- Skip Button -->
-    <div class="mt-8">
+    <!-- Skip Button (desktop) -->
+    <div class="mt-8 hidden md:block">
       <%= form_with url: quiz_skip_path, method: :post, class: "inline" do |f| %>
         <%= f.hidden_field :question_id, value: @question.id %>
         <%= f.submit "Skip this question",
           class: "text-gray-400 hover:text-gray-600 text-sm font-medium underline underline-offset-4 cursor-pointer transition-colors" %>
       <% end %>
+    </div>
+
+    <!-- Back + Skip (mobile) -->
+    <div class="mt-8 w-full md:hidden">
+      <hr class="border-gray-200 mb-4">
+      <div class="flex items-center justify-center gap-5">
+        <%= link_to "Back", "javascript:history.back()",
+          class: "text-gray-400 hover:text-gray-600 text-sm font-medium underline underline-offset-4 transition-colors" %>
+        <span class="text-gray-300">|</span>
+        <%= form_with url: quiz_skip_path, method: :post, class: "inline" do |f| %>
+          <%= f.hidden_field :question_id, value: @question.id %>
+          <%= f.submit "Skip this question",
+            class: "text-gray-400 hover:text-gray-600 text-sm font-medium underline underline-offset-4 cursor-pointer transition-colors" %>
+        <% end %>
+      </div>
     </div>
   </div>
 </div>
