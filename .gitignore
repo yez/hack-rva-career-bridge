@@ -43,3 +43,7 @@
 
 CLAUDE.md
 AGENTS.md
+
+# Ignore key files for decrypting credentials and more.
+/config/credentials/*.key
+
