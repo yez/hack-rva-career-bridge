@@ -3,7 +3,7 @@ module Madmin
     def toggle_active
       @record = Career.find(params[:id])
       @record.update!(active: !@record.active)
-      redirect_to madmin_careers_path(scope: params[:scope], q: params[:q]), notice: "#{@record.name} is now #{@record.active? ? 'active' : 'inactive'}."
+      redirect_to main_app.madmin_careers_path(scope: params[:scope], q: params[:q]), notice: "#{@record.name} is now #{@record.active? ? 'active' : 'inactive'}."
     end
 
     def resource

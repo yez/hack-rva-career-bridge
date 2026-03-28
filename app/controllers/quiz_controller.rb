@@ -5,8 +5,7 @@ class QuizController < ApplicationController
     @question = Question.find_by(position: current_question_position)
 
     if @question.nil?
-      current_user.generate_career_suggestions!
-      redirect_to suggested_careers_path
+      redirect_to matching_path
       return
     end
 

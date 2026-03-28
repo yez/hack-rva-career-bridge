@@ -15,6 +15,7 @@ Rails.application.routes.draw do
   get "quiz", to: "quiz#show"
   post "quiz/answer", to: "quiz#answer"
   post "quiz/skip", to: "quiz#skip"
+  get "matching", to: "matching#show"
 
   get "profile", to: "profiles#show"
   patch "profile", to: "profiles#update"
