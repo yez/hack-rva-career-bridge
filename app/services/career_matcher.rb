@@ -49,7 +49,7 @@ class CareerMatcher
   end
 
   def match!
-    scores = Career.all.map { |career| [career, score_career(career)] }
+    scores = Career.active.map { |career| [career, score_career(career)] }
     scores.sort_by! { |_, score| -score }
 
     @user.suggested_careers.destroy_all

@@ -5,6 +5,7 @@ class CareerAdminResource < Madmin::Resource
   attribute :id, form: false
   attribute :name
   attribute :description
+  attribute :active
   attribute :career_attributes
   attribute :created_at, form: false
   attribute :updated_at, form: false
@@ -12,6 +13,9 @@ class CareerAdminResource < Madmin::Resource
   # Associations
   attribute :suggested_careers
   attribute :career_resources
+
+  # Scopes
+  scope :active
 
   def self.display_name(record) = record.name
 end
