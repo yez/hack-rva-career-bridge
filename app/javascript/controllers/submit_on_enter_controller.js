@@ -4,7 +4,9 @@ export default class extends Controller {
   submit(event) {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault()
-      this.element.form.requestSubmit()
+      if (this.element.value.trim() !== "") {
+        this.element.form.requestSubmit()
+      }
     }
   }
 }

@@ -11,6 +11,9 @@ export default class extends Controller {
     // Start collapsed
     this.collapsedClass.split(" ").forEach(c => this.messagesTarget.classList.add(c))
 
+    if (this.messagesTarget.scrollHeight > this.messagesTarget.clientHeight) {
+      this.expand()
+    }
     this.scrollToBottom()
     this.observer = new MutationObserver(() => {
       this.expand()

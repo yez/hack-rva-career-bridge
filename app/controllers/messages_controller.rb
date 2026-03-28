@@ -3,14 +3,15 @@ class MessagesController < ApplicationController
 
   def create
     content = params.dig(:message, :content)
+    @suggested_career = SuggestedCareer.find_by(id: params[:suggested_career_id])
+
     if content.present?
       ChatResponseJob.perform_later(@chat.id, content)
-      @suggested_career = SuggestedCareer.find_by(id: params[:suggested_career_id])
+    end
 
-      respond_to do |format|
-        format.turbo_stream
-        format.html { redirect_to @chat }
-      end
+    respond_to do |format|
+      format.turbo_stream
+      format.html { redirect_to @chat }
     end
   end
 
