@@ -5,6 +5,7 @@ class MessagesController < ApplicationController
     content = params.dig(:message, :content)
     if content.present?
       ChatResponseJob.perform_later(@chat.id, content)
+      @suggested_career = SuggestedCareer.find_by(id: params[:suggested_career_id])
 
       respond_to do |format|
         format.turbo_stream

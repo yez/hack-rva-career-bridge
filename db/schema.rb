@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_28_142452) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_28_145215) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -123,11 +123,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_28_142452) do
 
   create_table "suggested_careers", force: :cascade do |t|
     t.bigint "career_id", null: false
+    t.bigint "chat_id"
     t.datetime "created_at", null: false
     t.boolean "favorite"
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.index ["career_id"], name: "index_suggested_careers_on_career_id"
+    t.index ["chat_id"], name: "index_suggested_careers_on_chat_id"
     t.index ["user_id", "career_id"], name: "index_suggested_careers_on_user_id_and_career_id", unique: true
     t.index ["user_id"], name: "index_suggested_careers_on_user_id"
   end
@@ -180,6 +182,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_28_142452) do
   add_foreign_key "messages", "models"
   add_foreign_key "messages", "tool_calls"
   add_foreign_key "suggested_careers", "careers"
+  add_foreign_key "suggested_careers", "chats"
   add_foreign_key "suggested_careers", "users"
   add_foreign_key "tool_calls", "messages"
   add_foreign_key "user_answers", "questions"

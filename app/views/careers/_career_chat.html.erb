@@ -1,0 +1,19 @@
+<% if chat.present? %>
+  <%= turbo_stream_from "chat_#{chat.id}" %>
+
+  <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4 sm:p-6 mb-6" data-controller="chat-scroll">
+    <h2 class="text-lg font-semibold text-gray-800 mb-3">Ask About This Career</h2>
+
+    <div id="messages"
+         data-chat-scroll-target="messages"
+         class="overflow-y-auto flex flex-col justify-end transition-[max-height] duration-300 ease-in-out"
+         data-chat-scroll-collapsed-class="max-h-48 sm:max-h-56"
+         data-chat-scroll-expanded-class="max-h-[60vh] sm:max-h-[50vh]">
+      <% chat.messages.where.not(role: :system).where.not(id: nil).each do |msg| %>
+        <%= render msg %>
+      <% end %>
+    </div>
+
+    <%= render "careers/career_chat_form", chat: chat, message: message, career: career, suggested_career: suggested_career %>
+  </div>
+<% end %>

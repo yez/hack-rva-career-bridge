@@ -56,6 +56,11 @@
     </div>
   </div>
 
+  <!-- Career Chat -->
+  <% if @chat %>
+    <%= render "careers/career_chat", chat: @chat, message: @message, career: @career, suggested_career: @suggested_career %>
+  <% end %>
+
   <!-- Goal Alignment -->
   <% if @user_answers.any? %>
     <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sm:p-8 mb-6">

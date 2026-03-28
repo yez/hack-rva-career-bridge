@@ -6,5 +6,10 @@ class CareersController < ApplicationController
     @suggested_career = current_user.suggested_careers.find_by(career: @career)
     @resources = @career.career_resources.order(:resource_type)
     @user_answers = current_user.user_answers.includes(:question)
+
+    if @suggested_career
+      @chat = @suggested_career.find_or_create_chat!
+      @message = @chat.messages.build
+    end
   end
 end
