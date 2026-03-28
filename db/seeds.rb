@@ -55,9 +55,20 @@ questions_data = [
   },
   {
     body: "What has stopped you from getting a career in Skilled Trades?",
+    question_type: "multiselect",
+    options: {
+      choices: [
+        "Accessibility", "Education", "Finances", "Health", "Language",
+        "Reputation", "Time", "Transportation", "Personal Safety Concerns"
+      ]
+    },
+    position: 6
+  },
+  {
+    body: "What job skills and experience do you have?",
     question_type: "free_text",
     options: {},
-    position: 6
+    position: 7
   }
 ]
 
