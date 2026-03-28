@@ -10,7 +10,7 @@ export default class extends Controller {
     this.threshold = 100
     this.isAnimating = false
     this.animationTimeouts = []
-    this.swipeCount = 0
+    this.yesCount = 0
     this.bindTopCard()
     this.playOnboarding()
   }
@@ -134,8 +134,12 @@ export default class extends Controller {
 
     // Remove card and rebind after fly-off animation completes (0.5s transition)
     setTimeout(() => {
+      const isAccept = direction === "right"
       card.remove()
-      this.swipeCount++
+
+      if (isAccept) {
+        this.yesCount++
+      }
 
       if (this.cardTargets.length === 0) {
         window.location.href = "/matches"
@@ -144,7 +148,7 @@ export default class extends Controller {
 
       this.restack()
 
-      if (this.swipeCount % 7 === 0) {
+      if (isAccept && this.yesCount % 7 === 0) {
         this.showInterstitial()
       } else {
         this.bindTopCard()
