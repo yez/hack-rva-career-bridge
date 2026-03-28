@@ -61,225 +61,459 @@ end
 puts "Created #{Question.count} questions"
 
 # Careers
+Career.destroy_all
+CareerResource.destroy_all
+
 careers_data = [
   {
     name: "Electrician",
     description: "Install, maintain, and repair electrical systems in homes, businesses, and industrial facilities. Electricians are in high demand as buildings modernize and renewable energy grows.",
     career_attributes: {
-      earning_potential: 62000, entry_salary: 35000, mid_salary: 62000, senior_salary: 85000,
+      earning_potential: 60820, entry_salary: 47460, mid_salary: 60820, senior_salary: 72790,
       job_growth: "high", trending: true, jobs_added_per_year: 73500,
       schooling_requirements: "Apprenticeship (4-5 years)", apprenticeship_available: true,
       work_style: "hands_on", team_size: "small", environment: "mixed",
-      requires_additional_school: true, commitment_level: "high"
+      requires_additional_school: true, commitment_level: "high",
+      rva_employment: 3300, rva_median_wage: 60820, rva_location_quotient: 1.05,
+      growth_rate_percent: 9.5, annual_openings: 81,
+      education_level: "apprenticeship", demand_outlook: "strong_now",
+      rva_demand_note: "Virginia's electrical workforce is aging out. IBEW Local 666 actively recruiting. Renewable energy mandates adding demand."
     }
   },
   {
     name: "Web Developer",
     description: "Build and maintain websites and web applications. Front-end, back-end, or full-stack roles are available across nearly every industry with strong remote work options.",
     career_attributes: {
-      earning_potential: 78000, entry_salary: 50000, mid_salary: 78000, senior_salary: 120000,
+      earning_potential: 105850, entry_salary: 82690, mid_salary: 105850, senior_salary: 122320,
       job_growth: "high", trending: true, jobs_added_per_year: 25500,
       schooling_requirements: "Bootcamp or self-taught (3-12 months)", apprenticeship_available: false,
       work_style: "analytical", team_size: "small", environment: "remote",
-      requires_additional_school: false, commitment_level: "medium"
+      requires_additional_school: false, commitment_level: "medium",
+      rva_employment: 450, rva_median_wage: 105850, rva_location_quotient: 1.34,
+      growth_rate_percent: 7.5, annual_openings: 5,
+      education_level: "certificate", demand_outlook: "strong_now",
+      rva_demand_note: "Richmond pays well above national average for web developers. Capital One and CarMax HQs drive tech demand. Strong remote work market."
     }
   },
   {
     name: "HVAC Technician",
     description: "Install, repair, and maintain heating, ventilation, and air conditioning systems. Essential work with year-round demand, especially in Virginia's climate.",
     career_attributes: {
-      earning_potential: 55000, entry_salary: 32000, mid_salary: 55000, senior_salary: 78000,
+      earning_potential: 59490, entry_salary: 48130, mid_salary: 59490, senior_salary: 67460,
       job_growth: "high", trending: true, jobs_added_per_year: 38000,
       schooling_requirements: "Trade school (6-12 months) + apprenticeship", apprenticeship_available: true,
       work_style: "hands_on", team_size: "small", environment: "mixed",
-      requires_additional_school: true, commitment_level: "medium"
+      requires_additional_school: true, commitment_level: "medium",
+      rva_employment: 2430, rva_median_wage: 59490, rva_location_quotient: 1.45,
+      growth_rate_percent: 8.1, annual_openings: 40,
+      education_level: "postsecondary_nondegree", demand_outlook: "strong_now",
+      rva_demand_note: "Richmond has 45% more HVAC jobs per capita than the national average. Virginia's hot summers and cold winters mean year-round demand."
     }
   },
   {
     name: "Dental Hygienist",
     description: "Clean teeth, examine patients for oral diseases, and provide preventive dental care. A stable career with flexible scheduling and good work-life balance.",
     career_attributes: {
-      earning_potential: 68000, entry_salary: 52000, mid_salary: 68000, senior_salary: 82000,
+      earning_potential: 97570, entry_salary: 94380, mid_salary: 97570, senior_salary: 103530,
       job_growth: "medium", trending: false, jobs_added_per_year: 10100,
       schooling_requirements: "Associate's degree (2 years)", apprenticeship_available: false,
       work_style: "social", team_size: "small", environment: "office",
-      requires_additional_school: true, commitment_level: "high"
+      requires_additional_school: true, commitment_level: "high",
+      rva_employment: 550, rva_median_wage: 97570, rva_location_quotient: 0.59,
+      growth_rate_percent: 7.0, annual_openings: 15,
+      education_level: "associate", demand_outlook: "stable",
+      rva_demand_note: "Richmond dental hygienists earn significantly above the national median of $94K. Fewer positions locally but high pay and flexible hours."
     }
   },
   {
     name: "CDL Truck Driver",
     description: "Transport goods across the region or country. High demand, quick entry, and immediate earning potential with options for local or long-haul routes.",
     career_attributes: {
-      earning_potential: 52000, entry_salary: 40000, mid_salary: 52000, senior_salary: 72000,
+      earning_potential: 62140, entry_salary: 47300, mid_salary: 62140, senior_salary: 70760,
       job_growth: "high", trending: true, jobs_added_per_year: 68200,
       schooling_requirements: "CDL training (3-8 weeks)", apprenticeship_available: false,
       work_style: "independent", team_size: "alone", environment: "outdoors",
-      requires_additional_school: false, commitment_level: "low"
+      requires_additional_school: false, commitment_level: "low",
+      rva_employment: 13080, rva_median_wage: 62140, rva_location_quotient: 1.49,
+      growth_rate_percent: 4.0, annual_openings: 238,
+      education_level: "postsecondary_nondegree", demand_outlook: "strong_now",
+      rva_demand_note: "Richmond is a major logistics hub with I-95 and I-64 corridors. 13,000+ truck drivers employed locally with 238 openings per year — the highest volume career in the region."
     }
   },
   {
     name: "Cybersecurity Analyst",
     description: "Protect computer systems and networks from digital attacks. One of the fastest-growing fields with strong remote opportunities and high demand.",
     career_attributes: {
-      earning_potential: 85000, entry_salary: 55000, mid_salary: 85000, senior_salary: 130000,
+      earning_potential: 123680, entry_salary: 91310, mid_salary: 123680, senior_salary: 151920,
       job_growth: "high", trending: true, jobs_added_per_year: 35000,
       schooling_requirements: "Certifications + self-study (6-18 months)", apprenticeship_available: false,
       work_style: "analytical", team_size: "large", environment: "office",
-      requires_additional_school: false, commitment_level: "medium"
+      requires_additional_school: false, commitment_level: "medium",
+      rva_employment: 1550, rva_median_wage: 123680, rva_location_quotient: 2.04,
+      growth_rate_percent: 28.5, annual_openings: 16,
+      education_level: "certificate", demand_outlook: "invest_for_growth",
+      rva_demand_note: "Richmond has DOUBLE the national concentration of cybersecurity jobs. Capital One, federal agencies, and defense contractors drive demand. 28.5% growth means investing in certs now pays off big."
     }
   },
   {
     name: "Plumber",
     description: "Install and repair pipes and fixtures for water, gas, and drainage systems. Skilled trade with strong job security and entrepreneurial potential.",
     career_attributes: {
-      earning_potential: 60000, entry_salary: 33000, mid_salary: 60000, senior_salary: 90000,
+      earning_potential: 58810, entry_salary: 48180, mid_salary: 58810, senior_salary: 66230,
       job_growth: "medium", trending: true, jobs_added_per_year: 21800,
       schooling_requirements: "Apprenticeship (4-5 years)", apprenticeship_available: true,
       work_style: "hands_on", team_size: "small", environment: "mixed",
-      requires_additional_school: true, commitment_level: "high"
+      requires_additional_school: true, commitment_level: "high",
+      rva_employment: 2060, rva_median_wage: 58810, rva_location_quotient: 1.07,
+      growth_rate_percent: 4.5, annual_openings: 44,
+      education_level: "apprenticeship", demand_outlook: "strong_now",
+      rva_demand_note: "Richmond's growing suburbs and aging infrastructure keep plumbers in steady demand. UA Local 540 offers paid apprenticeships."
     }
   },
   {
     name: "Medical Coder",
     description: "Translate healthcare diagnoses, procedures, and equipment into universal codes for billing and records. Fully remote-friendly with steady demand.",
     career_attributes: {
-      earning_potential: 48000, entry_salary: 36000, mid_salary: 48000, senior_salary: 65000,
+      earning_potential: 53860, entry_salary: 42590, mid_salary: 53860, senior_salary: 62750,
       job_growth: "medium", trending: false, jobs_added_per_year: 9200,
       schooling_requirements: "Certificate program (6-12 months)", apprenticeship_available: false,
       work_style: "analytical", team_size: "alone", environment: "remote",
-      requires_additional_school: false, commitment_level: "medium"
+      requires_additional_school: false, commitment_level: "medium",
+      rva_employment: 1160, rva_median_wage: 53860, rva_location_quotient: 1.46,
+      growth_rate_percent: 7.1, annual_openings: 14,
+      education_level: "postsecondary_nondegree", demand_outlook: "strong_now",
+      rva_demand_note: "Richmond has 46% more medical records jobs per capita than average. VCU Health system and multiple hospital networks create steady demand for coders."
     }
   },
   {
     name: "Pharmacy Technician",
     description: "Assist pharmacists in dispensing medication and managing inventory. Quick entry into healthcare with opportunities for advancement.",
     career_attributes: {
-      earning_potential: 38000, entry_salary: 30000, mid_salary: 38000, senior_salary: 48000,
+      earning_potential: 42980, entry_salary: 37270, mid_salary: 42980, senior_salary: 46940,
       job_growth: "medium", trending: false, jobs_added_per_year: 12600,
       schooling_requirements: "Certificate or on-the-job training (3-12 months)", apprenticeship_available: false,
       work_style: "social", team_size: "small", environment: "office",
-      requires_additional_school: false, commitment_level: "low"
+      requires_additional_school: false, commitment_level: "low",
+      rva_employment: 2120, rva_median_wage: 42980, rva_location_quotient: 1.02,
+      growth_rate_percent: 6.4, annual_openings: 49,
+      education_level: "hs_diploma", demand_outlook: "strong_now",
+      rva_demand_note: "Over 2,100 pharmacy techs employed locally with 49 openings per year. Quick entry — many employers train on the job."
     }
   },
   {
     name: "Graphic Designer",
     description: "Create visual content for print, web, and social media. Combine creativity with technology to communicate ideas through design.",
     career_attributes: {
-      earning_potential: 52000, entry_salary: 35000, mid_salary: 52000, senior_salary: 75000,
+      earning_potential: 68450, entry_salary: 49030, mid_salary: 68450, senior_salary: 84060,
       job_growth: "low", trending: false, jobs_added_per_year: 5500,
       schooling_requirements: "Certificate, bootcamp, or self-taught (3-12 months)", apprenticeship_available: false,
       work_style: "creative", team_size: "small", environment: "remote",
-      requires_additional_school: false, commitment_level: "medium"
+      requires_additional_school: false, commitment_level: "medium",
+      rva_employment: 960, rva_median_wage: 68450, rva_location_quotient: 1.06,
+      growth_rate_percent: 2.1, annual_openings: 20,
+      education_level: "certificate", demand_outlook: "stable",
+      rva_demand_note: "Richmond's advertising and marketing agencies sustain above-average graphic designer employment. Pay is $16K above the national median."
     }
   },
   {
     name: "CNC Machinist",
     description: "Operate computer-controlled machines to produce precision metal or plastic parts. Essential manufacturing role with growing automation integration.",
     career_attributes: {
-      earning_potential: 50000, entry_salary: 34000, mid_salary: 50000, senior_salary: 68000,
+      earning_potential: 66980, entry_salary: 51030, mid_salary: 66980, senior_salary: 81240,
       job_growth: "medium", trending: true, jobs_added_per_year: 15200,
       schooling_requirements: "Trade school or community college (6-24 months)", apprenticeship_available: true,
       work_style: "hands_on", team_size: "small", environment: "workshop",
-      requires_additional_school: true, commitment_level: "medium"
+      requires_additional_school: true, commitment_level: "medium",
+      rva_employment: 710, rva_median_wage: 66980, rva_location_quotient: 0.56,
+      growth_rate_percent: 0.0, annual_openings: 30,
+      education_level: "hs_diploma", demand_outlook: "stable",
+      rva_demand_note: "Fewer machinist positions in RVA than average, but those that exist pay $17K above the national median. Quality over quantity."
     }
   },
   {
     name: "Paralegal",
     description: "Assist lawyers with legal research, document preparation, and case management. A professional career path without the cost of law school.",
     career_attributes: {
-      earning_potential: 56000, entry_salary: 38000, mid_salary: 56000, senior_salary: 72000,
+      earning_potential: 61770, entry_salary: 48060, mid_salary: 61770, senior_salary: 72660,
       job_growth: "medium", trending: false, jobs_added_per_year: 10400,
       schooling_requirements: "Associate's degree or certificate (1-2 years)", apprenticeship_available: false,
       work_style: "analytical", team_size: "small", environment: "office",
-      requires_additional_school: true, commitment_level: "medium"
+      requires_additional_school: true, commitment_level: "medium",
+      rva_employment: 1930, rva_median_wage: 61770, rva_location_quotient: 1.24,
+      growth_rate_percent: 0.2, annual_openings: 39,
+      education_level: "associate", demand_outlook: "stable",
+      rva_demand_note: "Richmond's state government, federal courts, and law firms create 24% more paralegal jobs per capita than average. Nearly 2,000 employed locally."
     }
   },
   {
     name: "Solar Panel Installer",
-    description: "Install and maintain solar energy systems on rooftops and other structures. One of the fastest-growing occupations as clean energy expands.",
+    description: "Install and maintain solar energy systems on rooftops and other structures. The single fastest-growing occupation in America as clean energy expands.",
     career_attributes: {
-      earning_potential: 47000, entry_salary: 33000, mid_salary: 47000, senior_salary: 63000,
+      earning_potential: 51560, entry_salary: 48280, mid_salary: 51560, senior_salary: 54900,
       job_growth: "high", trending: true, jobs_added_per_year: 3800,
       schooling_requirements: "On-the-job training or short course (1-3 months)", apprenticeship_available: true,
       work_style: "hands_on", team_size: "small", environment: "outdoors",
-      requires_additional_school: false, commitment_level: "low"
+      requires_additional_school: false, commitment_level: "low",
+      rva_employment: 340, rva_median_wage: 51560, rva_location_quotient: 2.88,
+      growth_rate_percent: 42.1, annual_openings: 4,
+      education_level: "hs_diploma", demand_outlook: "invest_for_growth",
+      rva_demand_note: "Richmond has nearly TRIPLE the national concentration of solar jobs. Virginia Clean Economy Act mandates massive renewable buildout. 42% growth rate — the fastest of any career. Start now, ride the wave."
     }
   },
   {
     name: "EMT / Paramedic",
     description: "Provide emergency medical care and transport patients. A meaningful career helping people in critical moments with clear advancement paths.",
     career_attributes: {
-      earning_potential: 46000, entry_salary: 30000, mid_salary: 46000, senior_salary: 62000,
+      earning_potential: 45730, entry_salary: 38610, mid_salary: 45730, senior_salary: 48630,
       job_growth: "high", trending: true, jobs_added_per_year: 18700,
       schooling_requirements: "EMT certificate (3-6 months), Paramedic (1-2 years)", apprenticeship_available: false,
       work_style: "social", team_size: "small", environment: "mixed",
-      requires_additional_school: true, commitment_level: "medium"
+      requires_additional_school: true, commitment_level: "medium",
+      rva_employment: 540, rva_median_wage: 45730, rva_location_quotient: 0.71,
+      growth_rate_percent: 5.1, annual_openings: 14,
+      education_level: "postsecondary_nondegree", demand_outlook: "strong_now",
+      rva_demand_note: "Richmond Ambulance Authority and county fire departments are actively hiring. Gateway career that can lead to nursing or physician assistant paths."
     }
   },
   {
     name: "Bookkeeper",
     description: "Manage financial records, process transactions, and maintain accounts for businesses. Remote-friendly with flexible hours and steady demand.",
     career_attributes: {
-      earning_potential: 45000, entry_salary: 32000, mid_salary: 45000, senior_salary: 60000,
+      earning_potential: 50610, entry_salary: 41130, mid_salary: 50610, senior_salary: 58780,
       job_growth: "low", trending: false, jobs_added_per_year: 4400,
       schooling_requirements: "Certificate or associate's (3-12 months)", apprenticeship_available: false,
       work_style: "analytical", team_size: "alone", environment: "remote",
-      requires_additional_school: false, commitment_level: "low"
+      requires_additional_school: false, commitment_level: "low",
+      rva_employment: 6420, rva_median_wage: 50610, rva_location_quotient: 1.04,
+      growth_rate_percent: -5.8, annual_openings: 170,
+      education_level: "certificate", demand_outlook: "stable",
+      rva_demand_note: "Despite declining growth, Richmond still has 6,400+ bookkeepers and 170 openings per year due to turnover. Remote-friendly and low-barrier entry."
     }
   },
   {
     name: "IT Support Specialist",
     description: "Help organizations and individuals with computer hardware and software problems. A great entry point into the technology industry.",
     career_attributes: {
-      earning_potential: 55000, entry_salary: 36000, mid_salary: 55000, senior_salary: 75000,
+      earning_potential: 61650, entry_salary: 47010, mid_salary: 61650, senior_salary: 73440,
       job_growth: "high", trending: true, jobs_added_per_year: 56400,
       schooling_requirements: "Certifications (CompTIA A+, 2-6 months)", apprenticeship_available: false,
       work_style: "analytical", team_size: "large", environment: "office",
-      requires_additional_school: false, commitment_level: "low"
+      requires_additional_school: false, commitment_level: "low",
+      rva_employment: 2520, rva_median_wage: 61650, rva_location_quotient: 0.85,
+      growth_rate_percent: -3.7, annual_openings: 41,
+      education_level: "certificate", demand_outlook: "strong_now",
+      rva_demand_note: "2,500+ IT support specialists in Richmond. Gateway to cybersecurity, cloud, and other high-paying tech careers. Per Scholas offers free training locally."
     }
   },
   {
     name: "Welder",
     description: "Join metal parts together using heat and pressure. Essential across construction, manufacturing, and infrastructure projects.",
     career_attributes: {
-      earning_potential: 48000, entry_salary: 32000, mid_salary: 48000, senior_salary: 72000,
+      earning_potential: 59500, entry_salary: 46930, mid_salary: 59500, senior_salary: 65860,
       job_growth: "medium", trending: true, jobs_added_per_year: 16400,
       schooling_requirements: "Trade school (6-12 months) or apprenticeship", apprenticeship_available: true,
       work_style: "hands_on", team_size: "small", environment: "workshop",
-      requires_additional_school: true, commitment_level: "medium"
+      requires_additional_school: true, commitment_level: "medium",
+      rva_employment: 1240, rva_median_wage: 59500, rva_location_quotient: 0.69,
+      growth_rate_percent: 2.2, annual_openings: 46,
+      education_level: "hs_diploma", demand_outlook: "stable",
+      rva_demand_note: "Richmond has fewer welders per capita than average, but pays $11K above the national median. Newport News Shipbuilding offers paid apprenticeships within driving distance."
     }
   },
   {
     name: "Licensed Practical Nurse (LPN)",
     description: "Provide basic nursing care under the supervision of registered nurses and doctors. A fast track into healthcare with strong job security.",
     career_attributes: {
-      earning_potential: 52000, entry_salary: 38000, mid_salary: 52000, senior_salary: 62000,
+      earning_potential: 64010, entry_salary: 57630, mid_salary: 64010, senior_salary: 71060,
       job_growth: "medium", trending: false, jobs_added_per_year: 29500,
       schooling_requirements: "LPN program (1 year)", apprenticeship_available: false,
       work_style: "social", team_size: "large", environment: "office",
-      requires_additional_school: true, commitment_level: "medium"
+      requires_additional_school: true, commitment_level: "medium",
+      rva_employment: 2720, rva_median_wage: 64010, rva_location_quotient: 1.01,
+      growth_rate_percent: 2.6, annual_openings: 54,
+      education_level: "postsecondary_nondegree", demand_outlook: "strong_now",
+      rva_demand_note: "2,700+ LPNs employed in Richmond with steady openings. VCU Health and Bon Secours are major employers. Stepping stone to RN or nurse practitioner."
     }
   },
   {
     name: "Real Estate Agent",
     description: "Help people buy, sell, and rent properties. Flexible, entrepreneurial career with uncapped earning potential based on your hustle.",
     career_attributes: {
-      earning_potential: 55000, entry_salary: 28000, mid_salary: 55000, senior_salary: 110000,
+      earning_potential: 72700, entry_salary: 48730, mid_salary: 72700, senior_salary: 83150,
       job_growth: "medium", trending: false, jobs_added_per_year: 14700,
       schooling_requirements: "Pre-license course (2-4 months)", apprenticeship_available: false,
       work_style: "social", team_size: "alone", environment: "mixed",
-      requires_additional_school: false, commitment_level: "low"
+      requires_additional_school: false, commitment_level: "low",
+      rva_employment: 630, rva_median_wage: 72700, rva_location_quotient: 0.78,
+      growth_rate_percent: 3.1, annual_openings: 37,
+      education_level: "hs_diploma", demand_outlook: "stable",
+      rva_demand_note: "Richmond's real estate market is active with steady growth in suburbs. Commission-based income means your earnings reflect your effort."
     }
   },
   {
     name: "Home Inspector",
     description: "Evaluate the condition of residential properties for buyers and sellers. Independent work with flexible scheduling and growing demand.",
     career_attributes: {
-      earning_potential: 50000, entry_salary: 32000, mid_salary: 50000, senior_salary: 72000,
+      earning_potential: 72750, entry_salary: 59580, mid_salary: 72750, senior_salary: 79800,
       job_growth: "medium", trending: true, jobs_added_per_year: 5700,
       schooling_requirements: "Training + state license (2-4 months)", apprenticeship_available: false,
       work_style: "independent", team_size: "alone", environment: "mixed",
-      requires_additional_school: false, commitment_level: "low"
+      requires_additional_school: false, commitment_level: "low",
+      rva_employment: 850, rva_median_wage: 72750, rva_location_quotient: 1.46,
+      growth_rate_percent: 3.0, annual_openings: 10,
+      education_level: "hs_diploma", demand_outlook: "stable",
+      rva_demand_note: "Richmond has 46% more building inspectors per capita than average. Older housing stock in the city means steady inspection demand."
+    }
+  },
+  # ── NEW CAREERS BASED ON DEMAND ANALYSIS ──────────────────────────────
+  {
+    name: "Medical Assistant",
+    description: "Take vital signs, prepare patients for exams, and handle clinical and administrative tasks in doctors' offices and clinics. The fastest on-ramp into healthcare above a living wage.",
+    career_attributes: {
+      earning_potential: 40900, entry_salary: 37350, mid_salary: 40900, senior_salary: 44030,
+      job_growth: "high", trending: true, jobs_added_per_year: 112300,
+      schooling_requirements: "Certificate program (6-12 months)", apprenticeship_available: false,
+      work_style: "social", team_size: "small", environment: "office",
+      requires_additional_school: false, commitment_level: "low",
+      rva_employment: 2740, rva_median_wage: 40900, rva_location_quotient: 0.82,
+      growth_rate_percent: 12.5, annual_openings: 112,
+      education_level: "postsecondary_nondegree", demand_outlook: "invest_for_growth",
+      rva_demand_note: "2,700+ medical assistants in Richmond across VCU Health, HCA, and Bon Secours. 12.5% growth rate with 112 openings per year nationally. Lowest-barrier healthcare career above $40K."
+    }
+  },
+  {
+    name: "Industrial Machinery Mechanic",
+    description: "Maintain, troubleshoot, and repair factory equipment and production machinery. High-skill hands-on work with excellent pay and no degree required.",
+    career_attributes: {
+      earning_potential: 68650, entry_salary: 57960, mid_salary: 68650, senior_salary: 81700,
+      job_growth: "high", trending: true, jobs_added_per_year: 45700,
+      schooling_requirements: "High school diploma + on-the-job training (1-2 years)", apprenticeship_available: true,
+      work_style: "hands_on", team_size: "small", environment: "workshop",
+      requires_additional_school: false, commitment_level: "medium",
+      rva_employment: 1900, rva_median_wage: 68650, rva_location_quotient: 1.06,
+      growth_rate_percent: 16.1, annual_openings: 46,
+      education_level: "hs_diploma", demand_outlook: "invest_for_growth",
+      rva_demand_note: "16% growth rate — automation creates MORE mechanic jobs, not fewer. Richmond's manufacturing corridor in Henrico and Chesterfield drives demand. Best wage-to-barrier ratio of any trade."
+    }
+  },
+  {
+    name: "Carpenter",
+    description: "Build, install, and repair structures and fixtures made of wood and other materials. From framing houses to custom finish work, a versatile trade with multiple specializations.",
+    career_attributes: {
+      earning_potential: 51780, entry_salary: 45140, mid_salary: 51780, senior_salary: 58710,
+      job_growth: "medium", trending: true, jobs_added_per_year: 74100,
+      schooling_requirements: "Apprenticeship (3-4 years) or on-the-job training", apprenticeship_available: true,
+      work_style: "hands_on", team_size: "small", environment: "outdoors",
+      requires_additional_school: false, commitment_level: "medium",
+      rva_employment: 2910, rva_median_wage: 51780, rva_location_quotient: 0.99,
+      growth_rate_percent: 4.5, annual_openings: 74,
+      education_level: "hs_diploma", demand_outlook: "strong_now",
+      rva_demand_note: "Nearly 3,000 carpenters employed in Richmond with 74 openings per year. Residential construction booming in Chesterfield, Henrico, and Hanover counties."
+    }
+  },
+  {
+    name: "Automotive Service Technician",
+    description: "Diagnose, repair, and maintain cars and light trucks. Modern vehicles need technicians who can work with computers and electronics as much as wrenches.",
+    career_attributes: {
+      earning_potential: 57620, entry_salary: 39200, mid_salary: 57620, senior_salary: 65190,
+      job_growth: "medium", trending: true, jobs_added_per_year: 70000,
+      schooling_requirements: "Trade school or employer training (6-12 months)", apprenticeship_available: true,
+      work_style: "hands_on", team_size: "small", environment: "workshop",
+      requires_additional_school: false, commitment_level: "medium",
+      rva_employment: 2830, rva_median_wage: 57620, rva_location_quotient: 0.97,
+      growth_rate_percent: 4.2, annual_openings: 70,
+      education_level: "postsecondary_nondegree", demand_outlook: "strong_now",
+      rva_demand_note: "2,800+ auto technicians in Richmond. EV transition is creating demand for technicians with electrical and computer skills. Dealerships and independent shops both hiring."
+    }
+  },
+  {
+    name: "Construction Laborer",
+    description: "Perform physical tasks on construction sites — loading, digging, scaffolding, demolition, and cleanup. The fastest entry into a $40K+ career with zero education requirements.",
+    career_attributes: {
+      earning_potential: 41260, entry_salary: 36860, mid_salary: 41260, senior_salary: 45560,
+      job_growth: "high", trending: true, jobs_added_per_year: 129400,
+      schooling_requirements: "No formal education — on-the-job training", apprenticeship_available: false,
+      work_style: "hands_on", team_size: "large", environment: "outdoors",
+      requires_additional_school: false, commitment_level: "low",
+      rva_employment: 4740, rva_median_wage: 41260, rva_location_quotient: 1.06,
+      growth_rate_percent: 7.3, annual_openings: 129,
+      education_level: "none", demand_outlook: "strong_now",
+      rva_demand_note: "4,700+ construction laborers in Richmond — the largest accessible workforce pipeline. No education required. Often a stepping stone to electrician, plumber, or carpenter apprenticeships."
+    }
+  },
+  {
+    name: "Physical Therapist Assistant",
+    description: "Help patients recover from injuries and manage chronic conditions through exercises and therapeutic techniques, under the direction of a physical therapist.",
+    career_attributes: {
+      earning_potential: 73170, entry_salary: 61740, mid_salary: 73170, senior_salary: 83160,
+      job_growth: "high", trending: true, jobs_added_per_year: 19800,
+      schooling_requirements: "Associate's degree (2 years)", apprenticeship_available: false,
+      work_style: "social", team_size: "small", environment: "office",
+      requires_additional_school: true, commitment_level: "high",
+      rva_employment: 430, rva_median_wage: 73170, rva_location_quotient: 0.95,
+      growth_rate_percent: 22.0, annual_openings: 20,
+      education_level: "associate", demand_outlook: "invest_for_growth",
+      rva_demand_note: "22% growth rate — one of the fastest-growing healthcare careers. Two-year degree for a $73K career. Aging population and Medicare expansion driving explosive demand."
+    }
+  },
+  {
+    name: "Respiratory Therapist",
+    description: "Treat patients with breathing difficulties — from premature infants to adults with chronic lung disease. Work in hospitals, clinics, and home health settings.",
+    career_attributes: {
+      earning_potential: 80550, entry_salary: 71940, mid_salary: 80550, senior_salary: 90990,
+      job_growth: "high", trending: true, jobs_added_per_year: 8800,
+      schooling_requirements: "Associate's degree (2 years)", apprenticeship_available: false,
+      work_style: "social", team_size: "large", environment: "office",
+      requires_additional_school: true, commitment_level: "high",
+      rva_employment: 560, rva_median_wage: 80550, rva_location_quotient: 0.97,
+      growth_rate_percent: 12.1, annual_openings: 9,
+      education_level: "associate", demand_outlook: "invest_for_growth",
+      rva_demand_note: "12% growth rate with $80K median pay for just a 2-year degree — one of the best returns on education investment. VCU Health and HCA hospitals are major employers."
+    }
+  },
+  {
+    name: "Diesel / Heavy Vehicle Mechanic",
+    description: "Inspect, repair, and maintain diesel engines and heavy vehicles — trucks, buses, and construction equipment. Critical infrastructure role with strong job security.",
+    career_attributes: {
+      earning_potential: 59390, entry_salary: 48020, mid_salary: 59390, senior_salary: 67480,
+      job_growth: "medium", trending: true, jobs_added_per_year: 26500,
+      schooling_requirements: "High school diploma + on-the-job training (6-12 months)", apprenticeship_available: true,
+      work_style: "hands_on", team_size: "small", environment: "workshop",
+      requires_additional_school: false, commitment_level: "medium",
+      rva_employment: 1380, rva_median_wage: 59390, rva_location_quotient: 1.13,
+      growth_rate_percent: 2.4, annual_openings: 27,
+      education_level: "hs_diploma", demand_outlook: "strong_now",
+      rva_demand_note: "Richmond has 13% more diesel mechanics per capita than average — driven by the I-95 trucking corridor. Pairs naturally with CDL driving for career flexibility."
+    }
+  },
+  {
+    name: "Psychiatric Technician",
+    description: "Provide care and support to people with mental illness or developmental disabilities in hospitals, residential facilities, and community programs.",
+    career_attributes: {
+      earning_potential: 45950, entry_salary: 38210, mid_salary: 45950, senior_salary: 48060,
+      job_growth: "high", trending: true, jobs_added_per_year: 15900,
+      schooling_requirements: "Postsecondary certificate (3-12 months)", apprenticeship_available: false,
+      work_style: "social", team_size: "large", environment: "office",
+      requires_additional_school: false, commitment_level: "medium",
+      rva_employment: 760, rva_median_wage: 45950, rva_location_quotient: 1.31,
+      growth_rate_percent: 20.0, annual_openings: 16,
+      education_level: "postsecondary_nondegree", demand_outlook: "invest_for_growth",
+      rva_demand_note: "20% growth rate with Richmond having 31% more psych tech jobs than average. Behavioral health crisis is driving massive expansion. Quick entry with meaningful work helping people."
+    }
+  },
+  {
+    name: "Data Scientist",
+    description: "Analyze complex data to help organizations make better decisions. Use statistics, programming, and machine learning to find patterns and solve problems.",
+    career_attributes: {
+      earning_potential: 127090, entry_salary: 96060, mid_salary: 127090, senior_salary: 153730,
+      job_growth: "high", trending: true, jobs_added_per_year: 23400,
+      schooling_requirements: "Bootcamp or self-taught (6-18 months) with portfolio", apprenticeship_available: false,
+      work_style: "analytical", team_size: "small", environment: "remote",
+      requires_additional_school: false, commitment_level: "high",
+      rva_employment: 880, rva_median_wage: 127090, rva_location_quotient: 0.89,
+      growth_rate_percent: 33.5, annual_openings: 23,
+      education_level: "bachelor", demand_outlook: "invest_for_growth",
+      rva_demand_note: "33.5% growth rate — the second-fastest growing career. Capital One, CarMax, and other Richmond employers pay $127K median. Bootcamp pathways exist like Web Developer. Invest in learning Python and SQL now."
     }
   }
 ]
@@ -419,6 +653,68 @@ resources_data = {
       details: { provider: "American Home Inspectors Training", description: "Online and field training for home inspection certification. Self-paced with hands-on components.", url: "https://www.ahit.com", cost: "~$700-$1,500" } },
     { name: "Virginia DPOR Licensing Support", resource_type: "tuition_assistance",
       details: { provider: "VA Department of Professional and Occupational Regulation", description: "Guidance and resources for obtaining your Virginia Home Inspector license. Includes approved training provider list.", url: "https://www.dpor.virginia.gov", cost: "License fee: ~$200" } }
+  ],
+  "Medical Assistant" => [
+    { name: "Reynolds CC Medical Assisting Certificate", resource_type: "community_college",
+      details: { provider: "J. Sargeant Reynolds Community College", description: "Certificate program in medical assisting with clinical externships at local healthcare facilities. Prepares for CMA certification.", url: "https://reynolds.edu", cost: "~$4,000 (financial aid available)" } },
+    { name: "Virginia Workforce Credential Grant", resource_type: "tuition_assistance",
+      details: { provider: "State Council of Higher Education for Virginia", description: "Covers up to two-thirds of tuition for approved healthcare workforce training programs at Virginia community colleges.", url: "https://www.schev.edu", cost: "Pays up to 2/3 of tuition" } }
+  ],
+  "Industrial Machinery Mechanic" => [
+    { name: "Brightpoint CC Industrial Maintenance Certificate", resource_type: "community_college",
+      details: { provider: "Brightpoint Community College", description: "Certificate in industrial maintenance technology covering hydraulics, pneumatics, electrical systems, and PLCs. Evening classes available.", cost: "~$5,000/year (financial aid available)" } },
+    { name: "Virginia Registered Apprenticeship", resource_type: "apprenticeship",
+      details: { provider: "Virginia Department of Labor and Industry", description: "State-registered industrial mechanic apprenticeship programs with local manufacturers. Earn wages from day one while learning.", url: "https://www.doli.virginia.gov", cost: "Free (paid apprenticeship)" } }
+  ],
+  "Carpenter" => [
+    { name: "Carpenters Union Local 210 Apprenticeship", resource_type: "apprenticeship",
+      details: { provider: "United Brotherhood of Carpenters Local 210", description: "4-year paid apprenticeship combining classroom instruction with on-the-job training. Full benefits from day one.", cost: "Free (paid apprenticeship)" } },
+    { name: "Habitat for Humanity Richmond - Volunteer to Career", resource_type: "apprenticeship",
+      details: { provider: "Habitat for Humanity of Greater Richmond", description: "Gain hands-on construction experience through volunteer builds. Build your skills and network while helping the community.", cost: "Free" } }
+  ],
+  "Automotive Service Technician" => [
+    { name: "Reynolds CC Automotive Technology", resource_type: "community_college",
+      details: { provider: "J. Sargeant Reynolds Community College", description: "ASE-certified automotive technology program with hands-on training on modern vehicles. Day and evening schedules.", url: "https://reynolds.edu", cost: "~$5,000/year (financial aid available)" } },
+    { name: "Employer-Sponsored ASE Training", resource_type: "apprenticeship",
+      details: { provider: "Major dealerships and chains", description: "Many Richmond-area dealerships and auto chains offer paid training programs. Get your ASE certifications while earning a paycheck.", cost: "Free (employer-sponsored)" } }
+  ],
+  "Construction Laborer" => [
+    { name: "Laborers' International Union Training", resource_type: "apprenticeship",
+      details: { provider: "LIUNA Mid-Atlantic Region", description: "Union training programs for construction laborers covering safety, equipment operation, and specialty skills. No experience required.", cost: "Free (union membership)" } },
+    { name: "Virginia Ready Initiative", resource_type: "tuition_assistance",
+      details: { provider: "Virginia Ready", description: "Free workforce training and credential programs for Virginians entering construction and skilled trades. Includes job placement assistance.", url: "https://virginiaready.org", cost: "Free for eligible participants" } }
+  ],
+  "Physical Therapist Assistant" => [
+    { name: "Reynolds CC Physical Therapist Assistant Program", resource_type: "community_college",
+      details: { provider: "J. Sargeant Reynolds Community College", description: "CAPTE-accredited associate degree program with clinical rotations at Richmond-area hospitals and rehab centers.", url: "https://reynolds.edu", cost: "~$5,000/year (financial aid available)" } },
+    { name: "Virginia Nursing and Allied Health Scholarships", resource_type: "tuition_assistance",
+      details: { provider: "Virginia Department of Health", description: "Scholarships for Virginia residents pursuing allied health education including physical therapy assisting.", cost: "Up to $5,000 per year" } }
+  ],
+  "Respiratory Therapist" => [
+    { name: "Reynolds CC Respiratory Therapy Program", resource_type: "community_college",
+      details: { provider: "J. Sargeant Reynolds Community College", description: "CoARC-accredited associate degree program with clinical rotations at VCU Health and other Richmond hospitals.", url: "https://reynolds.edu", cost: "~$5,000/year (financial aid available)" } },
+    { name: "Virginia Healthcare Workforce Scholarship", resource_type: "tuition_assistance",
+      details: { provider: "Virginia Department of Health", description: "Financial assistance for Virginia residents entering high-demand healthcare fields including respiratory therapy.", cost: "Full or partial tuition coverage" } }
+  ],
+  "Diesel / Heavy Vehicle Mechanic" => [
+    { name: "Reynolds CC Diesel Technology Certificate", resource_type: "community_college",
+      details: { provider: "J. Sargeant Reynolds Community College", description: "Hands-on diesel technology training covering engine repair, electrical systems, and diagnostics. ASE prep included.", cost: "~$5,000/year (financial aid available)" } },
+    { name: "Virginia Apprenticeship Council - Diesel Mechanic", resource_type: "apprenticeship",
+      details: { provider: "Virginia Department of Labor", description: "State-registered diesel mechanic apprenticeship programs with trucking companies and fleet operators along the I-95 corridor.", url: "https://www.doli.virginia.gov", cost: "Free (paid apprenticeship)" } }
+  ],
+  "Psychiatric Technician" => [
+    { name: "Virginia Community College Behavioral Health Certificate", resource_type: "community_college",
+      details: { provider: "Virginia Community College System", description: "Certificate programs in behavioral health and human services. Prepares you for psychiatric technician and mental health aide positions.", cost: "~$3,000 (financial aid available)" } },
+    { name: "Virginia DBHDS Training Programs", resource_type: "tuition_assistance",
+      details: { provider: "Virginia Dept. of Behavioral Health and Developmental Services", description: "Free training and certification for individuals entering behavioral health careers through state facilities.", url: "https://dbhds.virginia.gov", cost: "Free for state facility employees" } }
+  ],
+  "Data Scientist" => [
+    { name: "Google Data Analytics Certificate", resource_type: "remote_learning",
+      details: { provider: "Google / Coursera", description: "Online certificate program covering data analysis, SQL, R, and Tableau. No experience required. Self-paced.", url: "https://www.coursera.org", cost: "~$49/month (financial aid available)" } },
+    { name: "DataCamp / freeCodeCamp", resource_type: "remote_learning",
+      details: { provider: "DataCamp / freeCodeCamp", description: "Free and affordable online courses in Python, SQL, statistics, and machine learning. Build a portfolio while you learn.", url: "https://www.freecodecamp.org", cost: "Free tier available" } },
+    { name: "Virginia New Economy Workforce Credential Grant", resource_type: "tuition_assistance",
+      details: { provider: "State Council of Higher Education for Virginia", description: "Covers up to two-thirds of tuition for approved data analytics and technology workforce training programs.", url: "https://www.schev.edu", cost: "Pays up to 2/3 of tuition" } }
   ]
 }
 
