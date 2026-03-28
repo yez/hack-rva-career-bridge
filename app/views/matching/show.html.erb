@@ -1,7 +1,7 @@
 <div class="min-h-screen relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-amber-50"
      data-controller="match-loading"
      data-match-loading-redirect-url-value="<%= suggested_careers_path %>"
-     data-match-loading-duration-value="15000">
+     data-match-loading-duration-value="9000">
   <div class="absolute -top-24 -right-16 h-72 w-72 rounded-full bg-blue-200/40 blur-3xl"></div>
   <div class="absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-amber-200/40 blur-3xl"></div>
 
@@ -21,7 +21,7 @@
     <div class="mt-10 space-y-5">
       <% @lines.first(3).each_with_index do |line, index| %>
         <div class="match-line">
-          <span class="match-line__text" style="--match-delay: <%= index * 5 %>s;">
+          <span class="match-line__text" style="--match-delay: <%= index * 3 %>s;">
             <%= line %>
           </span>
         </div>

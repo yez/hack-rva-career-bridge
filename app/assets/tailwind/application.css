@@ -73,7 +73,7 @@
   .match-line__text {
     display: inline-block;
     --match-delay: 0s;
-    animation: match-line-reveal 5s linear forwards;
+    animation: match-line-reveal 3s linear forwards;
     animation-delay: var(--match-delay);
     clip-path: inset(0 100% 0 0);
   }

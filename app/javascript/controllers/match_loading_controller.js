@@ -4,7 +4,7 @@ import { Turbo } from "@hotwired/turbo-rails"
 export default class extends Controller {
   static values = {
     redirectUrl: String,
-    duration: { type: Number, default: 15000 }
+    duration: { type: Number, default: 9000 }
   }
 
   connect() {
