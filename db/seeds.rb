@@ -1,3 +1,10 @@
+# Admin User
+User.find_or_create_by!(email: 'yesbeckjs@gmail.com') do |user|
+  user.password = 'test1234'
+  user.password_confirmation = 'test1234'
+  user.admin = true
+end
+
 # Questions
 Question.destroy_all
 
