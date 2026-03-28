@@ -1,5 +1,5 @@
 class QuizController < ApplicationController
-  before_action :authenticate_user!
+  before_action :ensure_user!
 
   def show
     @question = Question.find_by(position: current_question_position)

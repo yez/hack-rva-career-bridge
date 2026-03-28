@@ -11,6 +11,8 @@ Rails.application.routes.draw do
   get "profile", to: "profiles#show"
   patch "profile", to: "profiles#update"
 
+  resource :claim, only: [ :new, :update ]
+
   resources :suggested_careers, only: [ :index, :update ]
   resources :matches, only: [ :index ]
   resources :careers, only: [ :show ]

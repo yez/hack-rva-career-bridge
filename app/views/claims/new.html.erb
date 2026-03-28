@@ -1,0 +1,37 @@
+<div class="max-w-xl mx-auto px-4 py-10">
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+    <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Save your progress</h1>
+    <p class="text-gray-500 mt-2">
+      Create a login so you can come back anytime and keep building your career plan.
+    </p>
+
+    <%= form_with model: current_user, url: claim_path, method: :patch, class: "mt-8 space-y-6" do |f| %>
+      <%= render "devise/shared/error_messages", resource: current_user %>
+
+      <div class="space-y-2">
+        <%= f.label :email, class: "block text-sm font-semibold text-gray-700" %>
+        <%= f.email_field :email, autocomplete: "email",
+          class: "w-full rounded-xl border-gray-300 focus:border-blue-500 focus:ring-blue-500" %>
+      </div>
+
+      <div class="space-y-2">
+        <%= f.label :password, class: "block text-sm font-semibold text-gray-700" %>
+        <%= f.password_field :password, autocomplete: "new-password",
+          class: "w-full rounded-xl border-gray-300 focus:border-blue-500 focus:ring-blue-500" %>
+      </div>
+
+      <div class="space-y-2">
+        <%= f.label :password_confirmation, class: "block text-sm font-semibold text-gray-700" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password",
+          class: "w-full rounded-xl border-gray-300 focus:border-blue-500 focus:ring-blue-500" %>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <%= f.submit "Save your progress",
+          class: "w-full sm:w-auto px-6 py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-all duration-200" %>
+        <%= link_to "Back to Matches", matches_path,
+          class: "w-full sm:w-auto px-6 py-3 bg-white text-gray-700 font-semibold rounded-xl border border-gray-200 hover:bg-gray-50 transition-all duration-200 text-center" %>
+      </div>
+    <% end %>
+  </div>
+</div>

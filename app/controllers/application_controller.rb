@@ -4,6 +4,13 @@ class ApplicationController < ActionController::Base
 
   protected
 
+  def ensure_user!
+    return if user_signed_in?
+
+    guest_user = User.create_guest!
+    sign_in(guest_user)
+  end
+
   def after_sign_in_path_for(resource)
     resource.quiz_completed? ? matches_path : quiz_path
   end

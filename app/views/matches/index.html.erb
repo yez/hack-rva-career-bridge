@@ -4,6 +4,17 @@
     <p class="text-gray-500 mt-2">Ranked by earning potential. Click to learn more.</p>
   </div>
 
+  <% if current_user.guest? %>
+    <div class="mb-8 rounded-2xl border border-blue-100 bg-blue-50 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-semibold text-blue-900">Save your progress</h2>
+        <p class="text-sm text-blue-700 mt-1">Create a login so your matches are waiting whenever you return.</p>
+      </div>
+      <%= link_to "Save your progress", new_claim_path,
+        class: "inline-flex items-center justify-center px-5 py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-all duration-200" %>
+    </div>
+  <% end %>
+
   <% if @matches.any? %>
     <div class="space-y-4">
       <% @matches.each_with_index do |sc, index| %>

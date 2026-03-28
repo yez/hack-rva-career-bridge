@@ -150,6 +150,10 @@ export default class extends Controller {
     // Remove card and rebind after fly-off animation completes (0.5s transition)
     setTimeout(() => {
       card.remove()
+      if (this.cardTargets.length === 0) {
+        window.location.href = "/matches"
+        return
+      }
       this.restack()
       this.bindTopCard()
     }, 500)

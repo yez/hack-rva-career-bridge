@@ -1,5 +1,5 @@
 class SuggestedCareersController < ApplicationController
-  before_action :authenticate_user!
+  before_action :ensure_user!
 
   def index
     @suggested_careers = current_user.suggested_careers.undecided.includes(:career)
