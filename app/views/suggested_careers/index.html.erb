@@ -1,6 +1,6 @@
 <div class="min-h-screen flex flex-col items-center justify-center px-4 py-8 relative">
-  <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2 text-center">Your Career Matches</h2>
-  <p class="text-gray-500 mb-8 text-center">Swipe right to keep, left to pass</p>
+  <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2 text-center">Careers That Fit</h2>
+  <p class="text-gray-500 mb-8 text-center">Swipe right on paths worth exploring, and left to pass</p>
 
   <% if @suggested_careers.any? %>
     <div data-controller="swipe" class="relative w-full flex flex-col items-center">
@@ -96,8 +96,8 @@
   <% else %>
     <div class="text-center py-16">
       <div class="text-6xl mb-4">&#127881;</div>
-      <h3 class="text-2xl font-bold text-gray-900 mb-2">You've reviewed all careers!</h3>
-      <p class="text-gray-500 mb-8">Check out your matches to explore career details.</p>
+      <h3 class="text-2xl font-bold text-gray-900 mb-2">✓ You've seen what's out there.</h3>
+      <p class="text-gray-500 mb-8">Now check your matches — each one shows you exactly how to get there and who can help.</p>
       <%= link_to "View My Matches", matches_path,
         class: "px-8 py-4 bg-blue-600 text-white text-lg font-semibold rounded-xl shadow-lg hover:bg-blue-700 transition-all duration-200" %>
     </div>
