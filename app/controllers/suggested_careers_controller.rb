@@ -2,7 +2,7 @@ class SuggestedCareersController < ApplicationController
   before_action :ensure_user!
 
   def index
-    @suggested_careers = current_user.suggested_careers.undecided.includes(:career)
+    @suggested_careers = current_user.suggested_careers.undecided.includes(:career).order(score: :desc)
   end
 
   def update

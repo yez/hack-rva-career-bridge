@@ -49,8 +49,8 @@ class CareerMatcher
 
     @user.suggested_careers.destroy_all
 
-    scores.each do |career, _score|
-      @user.suggested_careers.create!(career: career)
+    scores.each do |career, score|
+      @user.suggested_careers.create!(career: career, score: score)
     end
   end
 
@@ -58,7 +58,7 @@ class CareerMatcher
 
   def score_career(career)
     attrs = career.career_attributes
-    score = 0
+    score = 0.0
 
     score += score_environment(attrs)
     score += score_travel(attrs)
@@ -66,6 +66,7 @@ class CareerMatcher
     score += score_salary(attrs)
     score += score_values(attrs)
     score += score_barriers(attrs)
+    score += score_rva_fit(attrs)
 
     # Bonus for trending careers
     score += 3 if attrs["trending"]
@@ -98,7 +99,6 @@ class CareerMatcher
 
     level = TRAVEL_LEVEL[answer] || 3
     env = attrs["environment"]
-    work_style = attrs["work_style"]
     team_size = attrs["team_size"]
 
     score = 0
@@ -136,6 +136,7 @@ class CareerMatcher
   end
 
   # Q4: "How much money would make your life comfortable?" (position 4)
+  # Now uses proportional scoring instead of binary thresholds
   def score_salary(attrs)
     answer = answer_value(4)
     return 0 unless answer
@@ -144,49 +145,94 @@ class CareerMatcher
     return 0 unless min_salary
 
     earning = attrs["earning_potential"].to_i
+
     if earning >= min_salary
-      10
+      # Proportional bonus: careers that exceed the target by more score higher
+      # Base 6 points for meeting target, up to +6 more for exceeding it
+      overshoot = (earning - min_salary).to_f / min_salary
+      6 + [overshoot * 12, 6].min
     elsif earning >= min_salary * 0.85
-      # Close but not quite — small penalty instead of harsh one
-      -5
+      # Close but not quite — mild penalty scaled by how close
+      closeness = (earning - min_salary * 0.85).to_f / (min_salary * 0.15)
+      -2 - (3 * (1 - closeness))
     else
-      -20
+      # Well below target — steep penalty scaled by gap
+      gap = (min_salary - earning).to_f / min_salary
+      -8 - [gap * 15, 12].min
     end
   end
 
   # Q5: "What do you want most in a new career?" (position 5, multiselect)
+  # Uses more career attributes for finer-grained differentiation
   def score_values(attrs)
     answer = answer_value(5)
     return 0 unless answer
 
     values = Array(answer)
-    score = 0
+    score = 0.0
 
     values.each do |value|
       score += case value
       when "Stability"
-        attrs["job_growth"] == "high" ? 5 : (attrs["job_growth"] == "medium" ? 3 : 0)
+        # Use growth rate for granularity instead of just high/medium/low
+        growth = attrs["growth_rate_percent"].to_f
+        base = attrs["job_growth"] == "high" ? 4 : (attrs["job_growth"] == "medium" ? 2 : 0)
+        # Bonus for high local employment (more stable market)
+        local_boost = attrs["rva_employment"].to_i > 2000 ? 2 : (attrs["rva_employment"].to_i > 1000 ? 1 : 0)
+        base + local_boost
       when "Good Pay"
-        [attrs["earning_potential"].to_i / 20000, 5].min
+        # More granular: scale from 0-7 based on earning potential
+        earning = attrs["earning_potential"].to_i
+        [earning.to_f / 20000, 7].min
       when "Opportunity"
-        s = 0
-        s += 3 if attrs["job_growth"] == "high"
+        # Use actual growth rate percentage for finer differentiation
+        growth = attrs["growth_rate_percent"].to_f
+        openings = attrs["annual_openings"].to_i
+        s = 0.0
+        s += [growth / 10.0, 3].min  # up to 3 points for growth rate
         s += 2 if attrs["trending"]
+        s += [openings / 30.0, 2].min  # up to 2 points for local openings volume
         s
       when "Challenge"
-        %w[hands_on analytical].include?(attrs["work_style"]) ? 4 : 0
+        s = 0.0
+        s += 3 if %w[hands_on analytical].include?(attrs["work_style"])
+        s += 2 if attrs["commitment_level"] == "high"
+        s += 1 if attrs["requires_additional_school"]
+        s
       when "Overtime"
-        attrs["work_style"] == "hands_on" ? 4 : 0
+        s = 0.0
+        s += 3 if attrs["work_style"] == "hands_on"
+        s += 2 if %w[outdoors mixed workshop].include?(attrs["environment"])
+        s
       when "Set Schedule", "Day Shift"
-        %w[office remote].include?(attrs["environment"]) ? 4 : 0
+        s = 0.0
+        s += 3 if %w[office remote].include?(attrs["environment"])
+        s += 2 if %w[large small].include?(attrs["team_size"])
+        s -= 2 if attrs["work_style"] == "independent"
+        s
       when "Comfort"
-        %w[office remote].include?(attrs["environment"]) ? 4 : 0
+        s = 0.0
+        s += 3 if %w[office remote].include?(attrs["environment"])
+        s += 2 if attrs["environment"] == "remote"  # extra for remote
+        s -= 2 if attrs["environment"] == "outdoors"
+        s
       when "Travel"
-        %w[outdoors mixed].include?(attrs["environment"]) ? 4 : 0
+        s = 0.0
+        s += 3 if %w[outdoors mixed].include?(attrs["environment"])
+        s += 2 if %w[alone independent].include?(attrs["team_size"])
+        s
       when "Union"
         attrs["apprenticeship_available"] ? 5 : 0
-      when "Help People", "Doing Good"
-        attrs["work_style"] == "social" ? 5 : 1
+      when "Help People"
+        s = 0.0
+        s += 4 if attrs["work_style"] == "social"
+        s += 2 if attrs["demand_outlook"] == "strong_now"
+        s
+      when "Doing Good"
+        s = 0.0
+        s += 4 if attrs["work_style"] == "social"
+        s += 2 if attrs["trending"]
+        s
       else
         0
       end
@@ -196,39 +242,96 @@ class CareerMatcher
   end
 
   # Q6: "What has stopped you from getting a career in Skilled Trades?" (position 6, multiselect)
+  # More granular barrier scoring using education_level and commitment_level
   def score_barriers(attrs)
     answer = answer_value(6)
     return 0 unless answer
 
     barriers = Array(answer)
-    score = 0
+    score = 0.0
 
     barriers.each do |barrier|
       score += case barrier
       when "Transportation"
         if attrs["environment"] == "remote"
           5
+        elsif attrs["environment"] == "office"
+          1
         elsif %w[outdoors mixed].include?(attrs["environment"])
           -5
         else
           0
         end
       when "Education"
-        LOW_EDUCATION.include?(attrs["education_level"]) ? 4 : -6
-      when "Finances", "Time"
-        attrs["commitment_level"] == "low" ? 4 : (attrs["commitment_level"] == "high" ? -5 : 0)
+        # Granular: scale by education level
+        case attrs["education_level"]
+        when "none", "hs_diploma"
+          5
+        when "certificate", "postsecondary_nondegree"
+          2
+        when "apprenticeship"
+          0
+        when "associate"
+          -3
+        when "bachelor"
+          -6
+        else
+          0
+        end
+      when "Time & Money"
+        case attrs["commitment_level"]
+        when "low"
+          5
+        when "medium"
+          -1
+        when "high"
+          -5
+        else
+          0
+        end
       when "Health"
-        if %w[office remote].include?(attrs["environment"])
-          4
+        if attrs["environment"] == "remote"
+          5
+        elsif attrs["environment"] == "office"
+          3
         elsif attrs["work_style"] == "hands_on"
           -5
         else
           0
         end
-      when "Personal Safety Concerns"
+      when "Safety Concerns"
         if %w[office remote].include?(attrs["environment"])
           4
-        elsif %w[outdoors workshop].include?(attrs["environment"])
+        elsif attrs["environment"] == "outdoors"
+          -5
+        elsif attrs["environment"] == "workshop"
+          -3
+        else
+          0
+        end
+      when "Background"
+        # Careers with lower barriers to entry and less licensing
+        case attrs["education_level"]
+        when "none", "hs_diploma"
+          3
+        when "certificate"
+          1
+        else
+          -2
+        end
+      when "Language"
+        # Favor hands-on/independent work with less verbal demand
+        s = 0.0
+        s += 3 if %w[hands_on independent].include?(attrs["work_style"])
+        s += 2 if %w[alone independent].include?(attrs["team_size"])
+        s -= 3 if attrs["work_style"] == "social"
+        s
+      when "Accessibility"
+        if attrs["environment"] == "remote"
+          5
+        elsif attrs["environment"] == "office"
+          2
+        elsif attrs["environment"] == "outdoors"
           -4
         else
           0
@@ -237,6 +340,30 @@ class CareerMatcher
         0
       end
     end
+
+    score
+  end
+
+  # Use RVA-specific labor market data to differentiate careers
+  # that would otherwise score identically on preference dimensions
+  def score_rva_fit(attrs)
+    score = 0.0
+
+    # Local demand: careers with more annual openings are more actionable
+    openings = attrs["annual_openings"].to_i
+    score += [openings / 25.0, 3].min
+
+    # Location quotient: RVA has above-average concentration = better local market
+    lq = attrs["rva_location_quotient"].to_f
+    if lq >= 1.5
+      score += 2
+    elsif lq >= 1.0
+      score += 1
+    end
+
+    # Growth rate gives tiebreaking differentiation between similar careers
+    growth = attrs["growth_rate_percent"].to_f
+    score += [growth / 10.0, 2].min
 
     score
   end

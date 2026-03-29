@@ -12,6 +12,7 @@ class MessagesController < ApplicationController
     respond_to do |format|
       format.turbo_stream
       format.html { redirect_to @chat }
+      format.any { head :ok }
     end
   end
 
