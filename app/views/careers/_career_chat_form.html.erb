@@ -1,15 +1,14 @@
-<%= form_with(model: message, url: chat_messages_path(chat), id: "new_message", class: "contents",
-    data: { turbo: false, controller: "career-chat", action: "submit->career-chat#submit" }) do |form| %>
+<%= form_with(model: message, url: chat_messages_path(chat), id: "new_message", class: "contents") do |form| %>
   <%= form.hidden_field :suggested_career_id, name: "suggested_career_id", value: suggested_career.id %>
   <div class="flex gap-2 items-end">
     <%= form.text_area :content, rows: 2,
         required: true,
         placeholder: "What questions do you have about #{career.name}?",
         autofocus: false,
-        data: { career_chat_target: "input", controller: "submit-on-enter", action: "keydown->submit-on-enter#submit" },
+        data: { controller: "submit-on-enter", action: "keydown->submit-on-enter#submit" },
         class: "block rounded-lg border border-gray-200 px-4 py-3 w-full resize-none focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent text-sm transition-shadow" %>
     <%= form.submit "Send",
-        data: { career_chat_target: "submit" },
+        data: { turbo_submits_with: "Sending..." },
         class: "px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-lg cursor-pointer transition-colors shrink-0 self-stretch" %>
   </div>
 <% end %>

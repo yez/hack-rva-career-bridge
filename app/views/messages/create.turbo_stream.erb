@@ -1,4 +1,12 @@
-<% if !@suggested_career.present? && defined?(@chat) && @chat.present? %>
+<% if @suggested_career.present? %>
+  <%= turbo_stream.replace "new_message" do %>
+    <%= render "careers/career_chat_form",
+      chat: @chat,
+      message: @chat.messages.build,
+      career: @suggested_career.career,
+      suggested_career: @suggested_career %>
+  <% end %>
+<% elsif defined?(@chat) && @chat.present? %>
   <%= turbo_stream.replace "new_message" do %>
     <%= render "messages/form",
       chat: @chat,
