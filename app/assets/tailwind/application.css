@@ -40,6 +40,27 @@
     --color-reject-bg: #ffedd5;
     --color-reject-text: #c2410c;
     --color-reject-border: #fdba74;
+
+    /* Swap Tailwind green → cyan/teal (blue-based, distinguishable) */
+    --color-green-50: #ecfeff;
+    --color-green-100: #cffafe;
+    --color-green-200: #a5f3fc;
+    --color-green-500: #06b6d4;
+    --color-green-600: #0891b2;
+    --color-green-700: #0e7490;
+    --color-green-800: #155e75;
+    --color-green-900: #164e63;
+
+    /* Swap Tailwind red → orange (warm, distinguishable from blue) */
+    --color-red-50: #fff7ed;
+    --color-red-100: #ffedd5;
+    --color-red-200: #fed7aa;
+    --color-red-400: #fb923c;
+    --color-red-500: #f97316;
+    --color-red-600: #ea580c;
+    --color-red-700: #c2410c;
+    --color-red-800: #9a3412;
+    --color-red-900: #7c2d12;
   }
 }
 
