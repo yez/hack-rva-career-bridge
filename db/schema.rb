@@ -122,6 +122,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_29_000400) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "solid_cable_messages", force: :cascade do |t|
+    t.binary "channel", null: false
+    t.bigint "channel_hash", null: false
+    t.datetime "created_at", null: false
+    t.binary "payload", null: false
+    t.index ["channel"], name: "index_solid_cable_messages_on_channel"
+    t.index ["channel_hash"], name: "index_solid_cable_messages_on_channel_hash"
+    t.index ["created_at"], name: "index_solid_cable_messages_on_created_at"
+  end
+
   create_table "suggested_careers", force: :cascade do |t|
     t.bigint "career_id", null: false
     t.bigint "chat_id"

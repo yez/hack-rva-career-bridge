@@ -6,6 +6,10 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Career Bridge">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta property="og:title" content="<%= content_for(:title) || "Career Bridge" %>">
+    <meta property="og:description" content="Find careers with a living wage in Richmond, VA">
+    <meta property="og:image" content="<%= image_url('career-bridge-og.png') %>">
+    <meta property="og:type" content="website">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
